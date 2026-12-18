@@ -13,7 +13,7 @@ function score(e,q){if(!q)return 1;const t=e.istilah.toLowerCase(),a=e.arti.toLo
 function list(){const q=st.q.toLowerCase().trim(),ch=CHIPS.find(c=>c[0]===st.chip);
  return DATA.filter(e=>(!st.cat||e.kategori===st.cat)&&(!ch||ch[1](e))&&(st.view!=='bookmark'||bm.has(e.id))).map(e=>[e,score(e,q)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 function render(){const L=list();$('#info').textContent=L.length+' istilah'+(DATA.length?'':' — data belum termuat (cek js/data/batch-XX.js)');
- $('#grid').innerHTML=L.slice(0,200).map(e=>`<article class="card glass" data-id="${e.id}"><button class="bm" data-b="${e.id}" aria-label="Bookmark">${bm.has(e.id)?'🔖':'🏷'}</button><span class="tag">${esc(e.kategori)}</span><h3>${esc(e.istilah)}</h3><p>${esc(e.arti)}</p></article>`).join('');
+ $('#grid').innerHTML=L.length?L.slice(0,200).map(e=>`<article class="card glass" data-id="${e.id}"><button class="bm" data-b="${e.id}" aria-label="Bookmark">${bm.has(e.id)?'🔖':'🏷'}</button><span class="tag">${esc(e.kategori)}</span><h3>${esc(e.istilah)}</h3><p>${esc(e.arti)}</p></article>`).join(''):`<div class="empty glass"><b>${DATA.length?'Tidak ada istilah yang cocok':'Belum ada istilah'}</b><p>${DATA.length?'Coba kata kunci lain, ganti kategori, atau hapus filter.':'Isi file js/data/batch-01.js sampai batch-05.js, atau impor JSON lewat tombol Data.'}</p></div>`;
  const n=DATA.length,p=n?Math.round(new Set([...bm,...known]).size/n*100):0;$('#pct').textContent=p+'%';$('#bar').style.width=p+'%';$('#count').textContent=n+' Istilah'}
 function open(id){const e=DATA.find(x=>x.id==id);if(!e)return;$('#dT').textContent=e.istilah;
  $('#dB').innerHTML=`<span class="tag">${esc(e.kategori)}</span><h4>Arti</h4><p>${esc(e.arti)}</p><h4>Dasar Hukum</h4><p>${esc(e.dasar_hukum)}</p><h4>Contoh Kasus</h4><p>${esc(e.contoh_kasus)}</p><div class="row" style="margin-top:14px"><button id="cp">Salin</button></div>`;
@@ -43,8 +43,9 @@ $('#dFlash').addEventListener('close',()=>{if(st.view==='flash')view('kamus')});
 $('#spR').onclick=()=>spot(true);$('#spC').onclick=()=>sp&&copy(`${sp.istilah}: ${sp.arti}`);$('#spO').onclick=()=>sp&&open(sp.id);
 $('#qs').onclick=()=>$('#q').focus();$('#ft').onclick=e=>{e.preventDefault();$('#dQris').showModal()};
 document.addEventListener('keydown',e=>{const t=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if((e.key==='/'&&!t)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();$('#q').focus()}});
-const themes=['comfort','mist','ocean'];document.documentElement.dataset.theme=ls.get('kh_theme','comfort');
-$('#theme').onclick=()=>{const h=document.documentElement,n=themes[(themes.indexOf(h.dataset.theme)+1)%3];h.dataset.theme=n;ls.set('kh_theme',n);toast('Mode: '+n)};
+const themes=['comfort','mist'],TNAME={comfort:'Deep Ocean',mist:'Soft Mist'};
+let th0=ls.get('kh_theme','comfort');if(!themes.includes(th0))th0='comfort';document.documentElement.dataset.theme=th0;
+$('#theme').onclick=()=>{const h=document.documentElement,n=themes[(themes.indexOf(h.dataset.theme)+1)%themes.length];h.dataset.theme=n;ls.set('kh_theme',n);toast('Mode: '+TNAME[n])};
 $('#card').onclick=$('#fFlip').onclick=()=>{flip=!flip;fshow()};$('#fYes').onclick=()=>fnext(1);$('#fNo').onclick=()=>fnext(0);
 $('#qimg').onerror=()=>{$('#qimg').hidden=true;$('#qph').hidden=false};
 $('#qz').onclick=()=>$('#qbox').classList.toggle('z');$('#qc').onclick=()=>copy('Support Kamus Hukum - Nabil Rakha Haidar');
