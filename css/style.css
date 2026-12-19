@@ -1,341 +1,287 @@
 /* =========================================================
-   LexGlass — css/style.css
-   Fluid Glass + Fluid Background (nyaman dibaca lama)
-   Tema: comfort = Deep Ocean (default) · mist = Soft Mist
+   LexGlass — Fluid Glass + Fluid Background
+   Tema: ocean (Deep Ocean, default) · mist (Soft Mist) · comfort (Comfort Mode)
    ========================================================= */
 
-:root{
-  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Georgia,serif;
-  --spring:cubic-bezier(.22,1,.36,1);
-  --r:20px;
-  --blur:24px;          /* navbar, hero, pill, drawer */
-  --blur-card:16px;     /* kartu: lebih ringan karena bisa ratusan */
-
-  color-scheme:dark;
-
-  /* Layer 0 — Base Atmosphere (Deep Ocean) */
-  --b1:#050e18; --b2:#091d30; --b3:#061322;
-
-  --tx:#e6eff7;            /* teks utama  ~12:1 di atas kaca */
-  --mu:#a3bacd;            /* teks sekunder ~8:1 */
-  --at:#8fcbf2;            /* aksen untuk teks/judul */
-  --link:#8fcbf2;
-  --ring:#4b9cd3;
-
-  /* permukaan kaca */
-  --g1:rgba(28,66,100,.46); --g2:rgba(8,24,40,.60);
-  --gd1:rgba(20,52,82,.74); --gd2:rgba(8,24,40,.84);   /* dialog: lebih pekat */
-  --hi:rgba(255,255,255,.55); --hi2:rgba(140,205,255,.24);
-  --edge:rgba(255,255,255,.07); --edge2:rgba(255,255,255,.15);
-  --sh:0 12px 40px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25);
-  --inset:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25),inset 0 0 22px rgba(120,190,255,.06);
-  --caus:rgba(150,210,255,.20);
-
-  --field:rgba(255,255,255,.06); --field-h:rgba(255,255,255,.12);
-  --track:rgba(255,255,255,.16);
-  --bar:linear-gradient(90deg,#035f8d,#4b9cd3);
-  --opt-bg:#0b2236;
-
-  --fx-op:.9; --grain:.045;
-  --veil:radial-gradient(130% 90% at 50% 20%,transparent 35%,rgba(2,8,14,.38) 100%);
+/* ---------- Token: Deep Ocean (default) ---------- */
+:root,[data-theme=ocean]{
+ color-scheme:dark;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+ --spring:cubic-bezier(.22,1,.36,1);
+ /* Layer 0 — base atmosphere */
+ --b1:#050e18;--b2:#091d30;--b3:#061322;
+ /* Layer 1 — blob (dibaca fluid.js) */
+ --fl1:#035f8d;--fl2:#4b9cd3;--fl3:#1089c6;--fl4:#3B82F6;--fl-a:.38;
+ /* Layer 2 — grain */
+ --grain-o:.045;
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ /* Material kaca */
+ --bl:24px;--sat:175%;--con:1.06;
+ --sf:rgba(12,32,52,.58);--sf-strong:rgba(9,24,40,.84);
+ --edge:rgba(255,255,255,.14);--caustic:rgba(75,156,211,.16);
+ --rim-hi:rgba(255,255,255,.62);--rim-mid:rgba(160,210,245,.24);--rim-lo:rgba(75,156,211,.30);
+ --bd:rgba(120,185,235,.22);
+ --sh:0 10px 34px rgba(0,8,18,.46);
+ --scrim:rgba(3,10,18,.52);
+ /* Teks & aksen */
+ --tx:#E1ECF5;--mu:#9db5c8;--ph:#8fa9bd;
+ --a:#7cc3f0;--a2:#58a7de;
+ --btn:rgba(88,167,222,.14);--btn-h:rgba(88,167,222,.26);
+ --pill:rgba(88,167,222,.26);--pill-hi:rgba(255,255,255,.30);--pill-bd:rgba(124,195,240,.45);
+ --track:rgba(255,255,255,.14);--pf1:#4b9cd3;--pf2:#8ccaf5;
+ --chip:rgba(9,24,40,.62);--badge-bg:rgba(88,167,222,.22);--badge-tx:#d6ebfa;
+ --opt-bg:#0c2034;--opt-tx:#e1ecf5;
+ --focus:#8ccaf5;
 }
-
-/* Soft Mist */
+/* ---------- Soft Mist ---------- */
 [data-theme=mist]{
-  color-scheme:light;
-  --b1:#e6eef5; --b2:#dce9f4; --b3:#edf3f8;
-  --tx:#0f2942; --mu:#496075; --at:#035f8d; --link:#035f8d; --ring:#035f8d;
-  --g1:rgba(255,255,255,.66); --g2:rgba(235,244,251,.44);
-  --gd1:rgba(255,255,255,.84); --gd2:rgba(236,245,251,.78);
-  --hi:rgba(255,255,255,.95); --hi2:rgba(3,95,141,.28);
-  --edge:rgba(3,95,141,.10); --edge2:rgba(3,95,141,.22);
-  --sh:0 12px 36px rgba(3,60,100,.14),0 2px 6px rgba(3,60,100,.08);
-  --inset:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(3,95,141,.08),inset 0 0 22px rgba(255,255,255,.25);
-  --caus:rgba(255,255,255,.65);
-  --field:rgba(3,95,141,.07); --field-h:rgba(3,95,141,.14);
-  --track:rgba(3,95,141,.18);
-  --opt-bg:#f1f6fa;
-  --fx-op:.8; --grain:.035;
-  --veil:radial-gradient(130% 90% at 50% 20%,rgba(237,243,248,0) 35%,rgba(237,243,248,.30) 100%);
+ color-scheme:light;
+ --b1:#e6eef5;--b2:#dce9f4;--b3:#edf3f8;
+ --fl-a:.30;--grain-o:.04;
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 .1  0 0 0 0 .2  0 0 0 1.1 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ --sf:rgba(255,255,255,.56);--sf-strong:rgba(250,252,254,.88);
+ --edge:rgba(255,255,255,.85);--caustic:rgba(16,137,198,.12);
+ --rim-hi:rgba(255,255,255,.95);--rim-mid:rgba(255,255,255,.55);--rim-lo:rgba(3,95,141,.26);
+ --bd:rgba(3,95,141,.18);
+ --sh:0 10px 30px rgba(3,60,100,.14);
+ --scrim:rgba(10,30,50,.34);
+ --tx:#0F2942;--mu:#46607a;--ph:#4f6a82;
+ --a:#035f8d;--a2:#0b79b3;
+ --btn:rgba(16,137,198,.12);--btn-h:rgba(16,137,198,.22);
+ --pill:rgba(16,137,198,.18);--pill-hi:rgba(255,255,255,.9);--pill-bd:rgba(3,95,141,.35);
+ --track:rgba(3,95,141,.16);--pf1:#035f8d;--pf2:#1089c6;
+ --chip:rgba(255,255,255,.7);--badge-bg:rgba(3,95,141,.12);--badge-tx:#07456a;
+ --opt-bg:#ffffff;--opt-tx:#0F2942;
+ --focus:#035f8d;
+}
+/* ---------- Comfort Mode: redup, hangat, kontras lembut, cahaya biru dikurangi ---------- */
+[data-theme=comfort]{
+ color-scheme:dark;
+ --b1:#11171c;--b2:#18212a;--b3:#12181d;
+ --fl1:#2f5a74;--fl2:#4d7a93;--fl3:#3a6f8f;--fl4:#456a9a;--fl-a:.22;
+ --grain-o:.05;
+ --bl:26px;--sat:125%;--con:1.03;
+ --sf:rgba(28,38,48,.64);--sf-strong:rgba(22,30,38,.88);
+ --edge:rgba(255,244,225,.10);--caustic:rgba(120,160,185,.11);
+ --rim-hi:rgba(255,246,230,.42);--rim-mid:rgba(200,215,225,.16);--rim-lo:rgba(110,150,175,.22);
+ --bd:rgba(170,195,210,.20);
+ --sh:0 10px 30px rgba(0,0,0,.40);
+ --scrim:rgba(6,9,12,.58);
+ --tx:#E6DFD1;--mu:#aaa89b;--ph:#9a998d;
+ --a:#93c4dc;--a2:#74abc9;
+ --btn:rgba(116,171,201,.13);--btn-h:rgba(116,171,201,.24);
+ --pill:rgba(116,171,201,.22);--pill-hi:rgba(255,246,230,.22);--pill-bd:rgba(147,196,220,.38);
+ --track:rgba(255,246,230,.13);--pf1:#5f93b1;--pf2:#93c4dc;
+ --chip:rgba(22,30,38,.68);--badge-bg:rgba(116,171,201,.20);--badge-tx:#dcebf3;
+ --opt-bg:#18212a;--opt-tx:#e6dfd1;
+ --focus:#93c4dc;
 }
 
-*{box-sizing:border-box}
-html{background:var(--b2);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;font:16px/1.65 var(--ui);color:var(--tx);overflow-x:hidden}
-::selection{background:rgba(75,156,211,.4)}
-a{color:var(--link);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+/* ---------- Dasar ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--b2);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:transparent;-webkit-font-smoothing:antialiased}
+button,.btn,select,input,textarea{font:inherit;color:var(--tx)}
+a{color:var(--a)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::placeholder{color:var(--ph);opacity:1}
+select option{background:var(--opt-bg);color:var(--opt-tx)}
+.muted{color:var(--mu);font-size:.9rem}
+.fg-defs{position:absolute;width:0;height:0;overflow:hidden}
 
-/* =========================================================
-   FLUID BACKGROUND (layer 0 → 2)
-   ========================================================= */
-#fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
-.fx-base{position:absolute;inset:0;background:linear-gradient(165deg,var(--b1) 0%,var(--b2) 52%,var(--b3) 100%)}
-#fluid{position:absolute;left:-8%;top:-8%;width:116%;height:116%;opacity:var(--fx-op);filter:blur(22px);transform:translateZ(0)}
-.fx-veil{position:absolute;inset:0;background:var(--veil)}
-.fx-grain{position:absolute;inset:0;opacity:var(--grain);background-size:180px 180px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.svg-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+/* ---------- Fluid Background (3 layer) ---------- */
+.fl{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.fl-base{position:absolute;inset:0;background:linear-gradient(165deg,var(--b1) 0%,var(--b2) 48%,var(--b3) 100%)}
+.fl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fl-grain{position:absolute;inset:0;opacity:var(--grain-o);background-image:var(--grain);background-size:180px 180px}
 
-/* =========================================================
-   FLUID GLASS
-   ========================================================= */
+/* ---------- Fluid Glass ---------- */
 .glass{
-  --mx:50%; --my:0%;
-  background:
-    radial-gradient(150px 80px at 6% 0%,rgba(255,255,255,.14),transparent 70%),
-    linear-gradient(150deg,var(--g1),var(--g2));
-  -webkit-backdrop-filter:blur(var(--blur)) saturate(175%) contrast(1.06);
-  backdrop-filter:blur(var(--blur)) saturate(175%) contrast(1.06);
-  border:1px solid var(--edge);
-  border-radius:var(--r);
-  box-shadow:var(--sh),var(--inset);
+ --glass:blur(var(--bl)) saturate(var(--sat)) contrast(var(--con));
+ --cx:var(--mx,calc(18% + var(--tilt,0)*36%)) var(--my,-8%);
+ background:var(--sf);
+ -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
+ border-radius:20px;
+ box-shadow:var(--sh),inset 0 1px 0 var(--edge),inset 0 -16px 30px -20px var(--caustic);
 }
-.hero,.searchbar,.card,.foot,.empty{position:relative}
+.hero,.searchbar,.card,.foot{position:relative}
 .glass>*{position:relative;z-index:1}
-
-/* Refractive rim: border gradasi + specular highlight di tepi atas-kiri */
+/* specular rim: tepi atas-kiri paling terang, ikut sudut saat scroll */
 .glass::before{
-  content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(calc(135deg + var(--rim-shift,0deg)),var(--hi) 0%,rgba(255,255,255,.08) 22%,transparent 48%,transparent 62%,var(--hi2) 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+ background:linear-gradient(calc(135deg + var(--tilt,0)*28deg),var(--rim-hi) 0%,var(--rim-mid) 22%,transparent 48%,transparent 70%,var(--rim-lo) 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
 }
-/* Caustic: sorot cahaya yang mengikuti pointer / sentuhan */
+/* caustic: bercak cahaya mengikuti pointer / sudut scroll */
 .glass::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-  background:
-    radial-gradient(60px 60px at calc(var(--mx) + 16px) calc(var(--my) - 12px),rgba(255,255,255,.10),transparent 70%),
-    radial-gradient(190px 150px at var(--mx) var(--my),var(--caus),transparent 70%);
-  transition:opacity .5s var(--spring);
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+ background:
+  radial-gradient(420px circle at var(--cx),rgba(255,255,255,var(--ca,.05)),transparent 60%),
+  radial-gradient(280px circle at calc(100% - 18%) 118%,var(--caustic),transparent 70%);
 }
-@media(hover:hover){.glass:hover::after{opacity:1}}
-.glass:active::after{opacity:1}
-
-/* Refraction sungguhan (SVG displacement) — hanya Chromium; lainnya fallback blur bersih.
-   Kelas .refract dipasang oleh js/fluid.js setelah deteksi. */
-.refract .hero{
-  -webkit-backdrop-filter:url(#lg-refract) blur(var(--blur)) saturate(175%) contrast(1.06);
-  backdrop-filter:url(#lg-refract) blur(var(--blur)) saturate(175%) contrast(1.06);
+/* Refraction SVG (hanya Chromium; kelas diset fluid.js). Browser lain: kaca blur biasa. */
+html.fg-refract .hero{
+ -webkit-backdrop-filter:var(--glass) url(#fg-refract);backdrop-filter:var(--glass) url(#fg-refract);
 }
 @media(hover:hover){
-  .refract .card:hover{
-    -webkit-backdrop-filter:url(#lg-refract) blur(var(--blur-card)) saturate(160%);
-    backdrop-filter:url(#lg-refract) blur(var(--blur-card)) saturate(160%);
-  }
+ html.fg-refract .card:hover{-webkit-backdrop-filter:var(--glass) url(#fg-refract);backdrop-filter:var(--glass) url(#fg-refract)}
 }
 
-/* =========================================================
-   KONTROL
-   ========================================================= */
-button,.btn,select,input,textarea{font:inherit;color:var(--tx)}
+/* ---------- Tombol ---------- */
 button,.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
-  min-height:40px;padding:.45rem .9rem;cursor:pointer;
-  background:var(--field);border:1px solid var(--edge2);border-radius:14px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  transition:transform .35s var(--spring),background .25s,box-shadow .3s,color .3s;
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+ min-height:40px;padding:.4rem .9rem;cursor:pointer;
+ background:var(--btn);border:1px solid var(--bd);border-radius:14px;
+ transition:transform .4s var(--spring),background .25s,border-color .25s;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
-@media(hover:hover){button:hover,.btn:hover{background:var(--field-h)}}
-button:active,.btn:active{transform:scale(.97)}          /* press feedback */
-button.pri{background:linear-gradient(135deg,#035f8d,#0b78b0);color:#fff;border-color:rgba(255,255,255,.25)}
-@media(hover:hover){button.pri:hover{background:linear-gradient(135deg,#0470a6,#118ac6)}}
+button:hover,.btn:hover{background:var(--btn-h)}
+button:active,.btn:active{transform:scale(.97)}
 
-input,textarea,select{background:var(--field);border:1px solid var(--edge2);border-radius:12px;padding:.5rem .7rem;min-height:44px}
-input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
-select option{background:var(--opt-bg);color:var(--tx)}
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-.nav{
-  position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;
-  width:min(1100px,94%);height:64px;margin:10px auto;padding:0 14px;
-  display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;
-}
+/* ---------- Header ---------- */
+.nav{position:sticky;top:10px;margin:10px auto;width:min(1100px,94%);height:64px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;z-index:20}
 .brand{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;flex:0 1 auto;text-decoration:none;color:var(--tx)}
-.brand b{font-family:var(--serif);font-size:1.15rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.mark{flex:none;font-size:1.35rem;line-height:1;color:var(--at)}
-.badge{flex:none;white-space:nowrap;font-size:.72rem;line-height:1;color:#fff;background:#035f8d;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.34rem .6rem}
-
-.menu{display:flex;flex-wrap:nowrap;gap:2px;position:relative;padding:4px;border-radius:99px;background:var(--field);border:1px solid var(--edge2)}
-.menu button{position:relative;z-index:1;min-height:38px;padding:.3rem .8rem;white-space:nowrap;border-color:transparent;background:none;box-shadow:none;border-radius:99px}
-.menu button.on,.bottom button.on{color:#fff;font-weight:600}
-
+.mark{flex:none;font-size:1.35rem;line-height:1;color:var(--a)}
+.brand b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-size:1.08rem;font-weight:600}
+.badge{flex:none;white-space:nowrap;font-size:.76rem;font-weight:600;line-height:1.5;padding:.1rem .62rem;border-radius:99px;background:var(--badge-bg);color:var(--badge-tx);border:1px solid var(--bd)}
+.menu{position:relative;isolation:isolate;display:flex;flex:1 1 auto;justify-content:center;gap:2px;min-width:0}
+.menu>button{background:none;border-color:transparent;white-space:nowrap;z-index:2}
+.menu>button:hover{background:var(--btn)}
 .tools{display:flex;flex:none;gap:6px}
-.tools button{width:44px;height:44px;min-height:0;padding:0;border-radius:14px}
-.tools #dataBtn{width:auto;padding:0 .9rem}
-.tools svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools button{min-width:42px;height:42px;min-height:42px;padding:0 .65rem;border-radius:14px}
+.on{font-weight:600}
 
-/* Liquid pill: indikator aktif yang mengalir (diposisikan js/fluid.js) */
+/* ---------- Liquid pill (indikator aktif) ---------- */
 .pill{
-  position:absolute;left:0;top:0;z-index:0;width:0;height:0;opacity:0;pointer-events:none;border-radius:99px;
-  background:linear-gradient(160deg,rgba(75,156,211,.62),rgba(3,95,141,.90) 70%);
-  border:1px solid rgba(255,255,255,.30);
-  box-shadow:0 6px 18px rgba(3,95,141,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(16,137,198,.28);
-  filter:url(#lg-wobble);   /* tepi sedikit "cair"; aman di semua browser (pill tanpa backdrop-filter) */
+ position:absolute;left:0;top:0;z-index:1;width:0;height:0;border-radius:99px;pointer-events:none;opacity:0;
+ background:var(--pill);
+ box-shadow:inset 0 1px 0 var(--pill-hi),0 0 0 1px var(--pill-bd),0 8px 20px -10px var(--fl4);
+ transform:translate(var(--px,0),var(--py,0));
+ transition:transform .6s var(--spring),width .6s var(--spring),height .6s var(--spring),opacity .25s;
 }
-.pill.ready{transition:transform .65s var(--spring),width .65s var(--spring),height .65s var(--spring),opacity .3s}
-[data-theme=mist] .pill{border-color:rgba(3,95,141,.35)}
-/* tanpa JS: fallback kotak biasa */
-html:not(.fx-on) .menu .on,html:not(.fx-on) .bottom .on{background:linear-gradient(135deg,#035f8d,#0b78b0);color:#fff}
+.pill.show{opacity:1}
+.pill.nt{transition:none}
+.pill.go{animation:stretch .62s var(--spring)}
+@keyframes stretch{0%{scale:1 1}35%{scale:1.1 .9}100%{scale:1 1}}
 
-/* =========================================================
-   KONTEN
-   ========================================================= */
+/* ---------- Konten ---------- */
 main{width:min(1100px,94%);margin:0 auto;padding-bottom:110px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row.c{justify-content:center;margin-top:12px}
-.muted{color:var(--mu);font-size:.9rem}
-
-.hero{padding:22px;margin-top:10px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.hero small{display:block;color:var(--mu);font-size:.88rem}
-.hero h1{margin:.15rem 0;font:700 clamp(1.6rem,4vw,2.3rem)/1.15 var(--serif);color:var(--at);overflow-wrap:anywhere}
-.hero p{max-width:60ch;margin:.3rem 0 .9rem;color:var(--tx)}
-
+.hero{padding:22px;display:flex;gap:22px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:8px}
+.hero>div:first-child{min-width:0;flex:1 1 320px}
+.hero small{color:var(--mu);font-size:.86rem}
+.hero h1{margin:.15rem 0;font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;color:var(--a);overflow-wrap:anywhere}
+.hero p{max-width:60ch;margin:.2rem 0 .8rem;color:var(--tx)}
 .prog{min-width:170px;text-align:center}
-.prog b{display:block;font:700 2.1rem/1.1 var(--serif);color:var(--tx)}
-.prog span{display:block;margin:.1rem 0 .55rem;font-size:.86rem;color:var(--mu)}
-.prog i{display:block;height:10px;border-radius:99px;overflow:hidden;background:var(--track);border:1px solid var(--edge2);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
-.prog u{display:block;height:100%;width:0;border-radius:inherit;background:var(--bar);box-shadow:0 0 12px rgba(75,156,211,.55);transition:width .8s var(--spring)}
+.prog b{display:block;font-size:2rem;line-height:1.2;color:var(--a);font-variant-numeric:tabular-nums}
+.prog span{display:block;margin-bottom:.45rem;font-size:.86rem;color:var(--mu)}
+.prog i{display:block;height:10px;border-radius:99px;overflow:hidden;background:var(--track);box-shadow:inset 0 0 0 1px var(--bd)}
+.prog u{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--pf1),var(--pf2));box-shadow:0 0 12px -2px var(--pf2);transition:width .8s var(--spring)}
 
-.searchbar{display:flex;align-items:center;gap:8px;padding:8px;margin:14px 0 8px}
-.searchbar:focus-within{box-shadow:var(--sh),var(--inset),0 0 0 2px var(--ring)}
-.searchbar input{flex:1;min-width:0;background:none;border:0;border-radius:10px;padding:.55rem .8rem;outline:none}
-.searchbar select{max-width:42%;border-radius:14px}
+.searchbar{display:flex;gap:8px;padding:8px;margin:14px 0 10px;border-radius:22px}
+.searchbar input{flex:1;min-width:0;background:none;border:0;padding:.5rem .8rem;outline-offset:0}
+.searchbar select{max-width:42%;background:var(--btn);border:1px solid var(--bd);border-radius:14px;padding:0 .6rem;min-height:40px}
 
-/* Filter chips: isi "cair" membesar dari tengah dengan spring */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.chips button{position:relative;isolation:isolate;overflow:hidden}
-.chips button::before{
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;
-  background:linear-gradient(135deg,#035f8d,#0b78b0);transform:scale(.35,.2);
-  transition:transform .6s var(--spring),opacity .25s;
-}
-.chips .on{color:#fff;border-color:rgba(255,255,255,.25);animation:pop .6s var(--spring)}
-.chips .on::before{opacity:1;transform:none}
-@keyframes pop{0%{transform:scale(.94)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+.chips{position:relative;isolation:isolate;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chips>button{z-index:2;background:var(--chip);border-color:var(--bd)}
+.chips>button.on{background:transparent}
+#info{display:inline-block;margin:.3rem 0 .9rem;padding:.15rem .8rem;border-radius:99px;background:var(--chip);border:1px solid var(--bd);color:var(--mu)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
-.card{--blur:var(--blur-card);padding:16px;cursor:pointer;
-  -webkit-backdrop-filter:blur(var(--blur-card)) saturate(160%);backdrop-filter:blur(var(--blur-card)) saturate(160%);
-  transition:transform .5s var(--spring),box-shadow .4s}
-@media(hover:hover){.card:hover{transform:translateY(-3px)}}
-.card:active{transform:scale(.985)}
-.card h3{margin:.25rem 0;font:700 1.15rem/1.25 var(--serif);color:var(--at)}
-.card p{margin:.3rem 0;color:var(--tx);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tag{font-size:.76rem;font-weight:600;color:var(--at)}
-.bm{float:right;width:40px;height:40px;min-height:0;padding:0;margin:-6px -6px 0 6px;border-radius:12px}
+.card{padding:16px 16px 14px;min-height:132px;cursor:pointer;transition:transform .5s var(--spring)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);--ca:.13}}
+.card:active{transform:scale(.985);--ca:.16}
+.card h3{margin:.25rem 0 .1rem;font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.3;color:var(--a)}
+.card p{margin:.3rem 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:.78rem;font-weight:600;color:var(--a2)}
+.bm{float:right;min-width:36px;min-height:36px;padding:.1rem .45rem}
+.empty{grid-column:1/-1;text-align:center;padding:30px 20px;background:var(--sf-strong)}
+.empty h3{margin:0 0 .3rem;font-family:var(--serif);font-size:1.25rem;color:var(--tx)}
+.empty p{margin:0 auto;max-width:46ch;color:var(--mu)}
 
-.empty{grid-column:1/-1;padding:30px 20px;text-align:center}
-.empty b{font:700 1.1rem/1.3 var(--serif);color:var(--tx)}
-.empty p{max-width:46ch;margin:.45rem auto 0;color:var(--mu)}
-
-.foot{margin:20px auto 90px;width:min(1100px,94%);padding:12px 16px;text-align:center;font-size:.9rem}
-.credit{text-align:center}
-
-/* =========================================================
-   DIALOG: modal & drawer
-   ========================================================= */
-dialog{color:var(--tx);padding:18px;max-width:94vw;border:1px solid var(--edge2);overflow:auto}
-dialog.glass{
-  background:radial-gradient(160px 90px at 6% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(150deg,var(--gd1),var(--gd2));
-  box-shadow:var(--sh),var(--inset),inset 1.5px 1.5px 0 rgba(255,255,255,.18);
-}
-dialog.glass::before{display:none}   /* dialog bisa scroll: rim pakai inset shadow */
-dialog::backdrop{background:rgba(3,10,18,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-[data-theme=mist] dialog::backdrop{background:rgba(220,233,244,.5)}
-dialog[open]{animation:dlg-in .55s var(--spring)}
-@keyframes dlg-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
-@keyframes drawer-in{from{opacity:0;transform:translateX(40px)}}
-@keyframes sheet-in{from{opacity:0;transform:translateY(60px)}}
-
-.modal{width:min(480px,94vw);max-height:92vh;max-height:92dvh}
-.drawer{width:min(640px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border-radius:var(--r) 0 0 var(--r)}
-.drawer[open]{display:flex;flex-direction:column;overflow:hidden;animation-name:drawer-in}
-.drawer .dh{padding:18px 18px 10px}
-.drawer .read{flex:1;min-height:0;overflow:auto;padding:0 18px calc(24px + env(safe-area-inset-bottom,0px))}
-
-.dh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dh h2{margin:0;font:700 1.2rem/1.25 var(--serif)}
-.x{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;flex:none}
-.read{max-width:72ch;line-height:1.75}
-.read h4{margin:1.1rem 0 .15rem;font:700 1rem/1.3 var(--serif);color:var(--at)}
-.read p{margin:0}
-.fcard{min-height:200px;display:grid;place-items:center;text-align:center;padding:18px;margin-top:12px;cursor:pointer;
-  background:var(--field);border:1px dashed var(--edge2);border-radius:16px}
+/* ---------- Dialog / Drawer ---------- */
+dialog{color:var(--tx);padding:18px;border:0;max-width:94vw}
+dialog.glass{background:var(--sf-strong)}
+dialog::backdrop{background:var(--scrim,rgba(3,10,18,.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal{width:min(480px,94vw)}
+.modal[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(90vh,760px);max-height:min(90dvh,760px);animation:pop .55s var(--spring)}
+.drawer{width:min(640px,100vw);height:100vh;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:26px 0 0 26px}
+.drawer[open]{display:flex;flex-direction:column;overflow:hidden;animation:slidein .55s var(--spring)}
+.mb{min-height:0;overflow:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dh h2{margin:0;font-family:var(--serif);font-size:1.3rem}
+.x{min-width:40px;padding:0}
+.read{max-width:72ch}.read h4{margin:1rem 0 .1rem;color:var(--a2)}.read p{margin:0}
+.fcard{min-height:200px;display:grid;place-items:center;text-align:center;padding:18px;margin-top:12px;border:1px dashed var(--bd);border-radius:18px;cursor:pointer}
 .fcard h2{font-family:var(--serif)}
-.qbox{aspect-ratio:1/1;max-width:320px;margin:12px auto;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;
-  border:1px solid var(--edge2);transition:max-width .4s var(--spring)}
-.qbox.z{max-width:min(90vw,560px)}
-.qbox img{width:100%;height:100%;object-fit:contain}
-#qph{padding:20px;text-align:center;color:#2a3d4f}
+.qbox{aspect-ratio:1/1;max-width:320px;margin:12px auto;border-radius:16px;overflow:hidden;background:#fff;display:grid;place-items:center;transition:max-width .4s var(--spring)}
+.qbox.z{max-width:min(90vw,560px)}.qbox img{width:100%;height:100%;object-fit:contain}
+#qph{padding:20px;text-align:center;color:#345}
+.credit{text-align:center;margin:.4rem 0 0}
 .frm{display:grid;gap:8px}
-.frm textarea{min-height:90px}
+.frm input,.frm select,.frm textarea{background:var(--btn);border:1px solid var(--bd);border-radius:12px;padding:.45rem .7rem}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}}
 
-.toast{
-  position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99;
-  transform:translate(-50%,20px);opacity:0;pointer-events:none;
-  padding:.55rem 1.1rem;border-radius:99px;color:#fff;background:rgba(3,95,141,.95);
-  border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.3);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  transition:opacity .3s,transform .5s var(--spring);
+.foot{margin:20px auto 96px;width:min(1100px,94%);padding:14px;font-size:.9rem;text-align:center}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottom{
+ display:none;position:fixed;z-index:20;
+ left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+ bottom:calc(8px + env(safe-area-inset-bottom));
+ padding:6px;gap:2px;justify-content:space-around;border-radius:28px;isolation:isolate;
+ background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
 }
+.bottom .fg-bg{
+ position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--sf);
+ -webkit-backdrop-filter:blur(var(--bl)) saturate(var(--sat)) contrast(var(--con));
+ backdrop-filter:blur(var(--bl)) saturate(var(--sat)) contrast(var(--con));
+ box-shadow:inset 0 1px 0 var(--edge),inset 0 -14px 26px -18px var(--caustic);
+}
+.bottom>button{flex:1 1 0;min-width:0;flex-direction:column;gap:0;min-height:54px;padding:.25rem .2rem;font-size:1.15rem;line-height:1.25;border-color:transparent;background:none;border-radius:99px;z-index:2}
+.bottom>button span{font-size:.7rem}
+.bottom>button.on{color:var(--a)}
+html.fg-refract .bottom .pill{
+ background:var(--pill);
+ -webkit-backdrop-filter:blur(6px) saturate(190%) brightness(1.08) url(#fg-refract);
+ backdrop-filter:blur(6px) saturate(190%) brightness(1.08) url(#fg-refract);
+}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:92px;z-index:99;transform:translate(-50%,20px);padding:.5rem 1.1rem;border-radius:99px;background:var(--sf-strong);color:var(--tx);border:1px solid var(--bd);box-shadow:var(--sh);-webkit-backdrop-filter:blur(var(--bl));backdrop-filter:blur(var(--bl));opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--spring)}
 .toast.s{opacity:1;transform:translate(-50%,0)}
 
-/* =========================================================
-   BOTTOM NAV (mobile / tablet)
-   ========================================================= */
-.bottom{
-  display:none;position:fixed;z-index:20;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
-  padding:6px;gap:2px;justify-content:space-around;border-radius:28px;
+/* ---------- Responsif ---------- */
+@media(max-width:920px){
+ .menu{display:none}
+ .bottom{display:flex}
+ .nav{width:min(96%,1100px);padding:0 10px;gap:8px}
+ .card{--bl:16px}
+ .drawer{width:100%;height:86vh;height:86dvh;max-height:86dvh;margin:auto 0 0;border-radius:26px 26px 0 0}
+ .drawer[open]{animation:pop .55s var(--spring)}
 }
-.bottom button{
-  position:relative;z-index:1;flex:1;min-width:0;min-height:52px;padding:.25rem .15rem;
-  flex-direction:column;gap:1px;font-size:.7rem;line-height:1.25;
-  border-color:transparent;background:none;box-shadow:none;border-radius:22px;
-}
-.bottom button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-@media(max-width:1020px){
-  .menu{display:none}
-  .bottom{display:flex}
-  main{padding-bottom:120px}
-  .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
-}
-@media(max-width:640px){
-  /* Header: satu baris, tidak terpotong / menumpuk */
-  .nav{width:calc(100% - 16px);height:58px;padding:0 8px 0 12px;gap:8px;top:calc(env(safe-area-inset-top,0px) + 8px);margin:8px auto}
-  .brand{gap:6px}
-  .brand b{font-size:1rem}
-  .mark{font-size:1.2rem}
-  .badge{font-size:.68rem;padding:.3rem .5rem}
-  .tools{gap:4px}
-  .tools button,.tools #dataBtn{width:42px;height:42px;padding:0}
-  .tools .lbl{display:none}
-  /* Konten */
-  main,.foot{width:calc(100% - 20px)}
-  .hero{padding:18px;gap:16px}
-  .prog{width:100%}
-  .searchbar select{max-width:46%}
-  /* Drawer jadi bottom sheet */
-  .drawer{width:100%;height:auto;min-height:55vh;min-height:55dvh;max-height:90dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
-  .drawer[open]{animation-name:sheet-in}
+@media(max-width:480px){
+ .brand b{font-size:1rem}
+ .bw{display:none}
+ .hero{padding:18px}
+ .prog{flex:1 1 100%}
+ .searchbar select{max-width:46%}
 }
 @media(max-width:360px){
-  .mark{display:none}
+ .mark{display:none}
+ .tools{gap:4px}
+ .tools button{min-width:40px;height:40px;min-height:40px;padding:0 .5rem}
 }
 
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
+/* ---------- Aksesibilitas ---------- */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  button:active,.btn:active{transform:none}
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .glass,.bottom .fg-bg{background:var(--sf-strong);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .glass::after{display:none}
 }
