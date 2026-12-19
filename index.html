@@ -1,72 +1,48 @@
 <!doctype html>
 <html lang="id" data-theme="ocean"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#091d30">
 <title>Kamus Hukum Lengkap</title>
-<script>try{var t=JSON.parse(localStorage.getItem('kh_theme'));document.documentElement.dataset.theme=['ocean','mist','comfort'].indexOf(t)>-1?t:'ocean'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css"></head><body>
-
-<!-- Fluid Background: base atmosphere → fluid mesh (canvas) → grain -->
-<div class="fl" aria-hidden="true"><div class="fl-base"></div><canvas id="fluid"></canvas><div class="fl-grain"></div></div>
-
-<!-- Filter refraksi (dipakai backdrop-filter di Chromium; browser lain jatuh ke blur biasa) -->
-<svg class="fg-defs" width="0" height="0" aria-hidden="true" focusable="false">
- <filter id="fg-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="11" result="noise"/>
-  <feGaussianBlur in="noise" stdDeviation="1.2" result="soft"/>
-  <feDisplacementMap id="fg-disp" in="SourceGraphic" in2="soft" scale="6" xChannelSelector="R" yChannelSelector="G"/>
- </filter>
-</svg>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="3" result="n"/><feDisplacementMap id="dm" in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="fluid" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <header class="nav glass">
- <a class="brand" href="#" aria-label="Kamus Hukum"><span class="mark">⚖</span><b>Kamus Hukum</b><span class="badge" id="count">0<span class="bw"> Istilah</span></span></a>
- <nav class="menu" id="menu" aria-label="Menu utama">
+ <a class="brand" href="#"><span class="mark">⚖</span><b>Kamus Hukum</b><span class="badge"><span id="count">0</span><span class="lbl"> Istilah</span></span></a>
+ <nav class="menu pn" id="menu"><i class="pill"></i>
   <button data-v="kamus" class="on">Kamus</button><button data-v="kategori">Kategori</button>
   <button data-v="flash">Flashcard</button><button data-v="bookmark">Bookmark</button><button data-v="donasi">Donasi / Support</button>
  </nav>
- <div class="tools"><button id="qs" title="Cari (/ atau Ctrl+K)" aria-label="Cari">🔍</button><button id="theme" title="Ganti mode tampilan" aria-label="Ganti mode tampilan">🌗</button><button id="dataBtn" aria-label="Data">Data</button></div>
+ <div class="tools"><button id="qs" class="ib" aria-label="Cari">🔍</button><button id="theme" class="ib" aria-label="Comfort Mode">🌗</button><button id="dataBtn" class="ib" aria-label="Data"><span>🗃</span><span class="lb">Data</span></button></div>
 </header>
-
 <main>
- <section class="hero glass"><div><small>Istilah Hari Ini</small><h1 id="spT">—</h1><p id="spA"></p>
+ <section class="hero glass refract"><div><small>Istilah Hari Ini</small><h1 id="spT">—</h1><p id="spA"></p>
   <div class="row"><button id="spR">🎲 Acak</button><button id="spC">Salin</button><button id="spO">Buka</button></div></div>
   <div class="prog"><b id="pct">0%</b><span>progres belajar</span><i><u id="bar"></u></i></div></section>
- <div class="searchbar glass"><input id="q" type="search" placeholder="Cari istilah, arti, dasar hukum…  ( / )" autocomplete="off" aria-label="Cari istilah"><select id="cat" aria-label="Kategori"></select></div>
+ <div class="searchbar glass"><input id="q" type="search" placeholder="Cari istilah, arti, dasar hukum…" autocomplete="off"><select id="cat"></select></div>
  <div class="chips" id="chips"></div>
  <p id="info" class="muted"></p>
  <section id="grid" class="grid"></section>
 </main>
-
 <footer class="glass foot">Dibuat &amp; dikurasi oleh <b>Nabil Rakha Haidar</b> · <a id="lnk" href="#" target="_blank" rel="noopener">Portofolio/GitHub</a> · <a href="#" id="ft">Dukung via QRIS</a></footer>
-
-<nav class="bottom glass" id="bnav" aria-label="Navigasi bawah">
- <i class="fg-bg" aria-hidden="true"></i>
+<nav class="bottom glass pn" id="bnav"><i class="pill"></i>
  <button data-v="kamus" class="on">📖<span>Kamus</span></button><button data-v="kategori">🗂<span>Kategori</span></button>
  <button data-v="flash">🃏<span>Flash</span></button><button data-v="bookmark">🔖<span>Simpan</span></button><button data-v="donasi">💙<span>Support</span></button>
 </nav>
-
-<dialog id="dDetail" class="glass drawer"><div class="dh"><h2 id="dT"></h2><button class="x" aria-label="Tutup">✕</button></div><div id="dB" class="read mb"></div></dialog>
-
-<dialog id="dFlash" class="glass modal"><div class="dh"><b id="fN"></b><button class="x" aria-label="Tutup">✕</button></div>
- <div class="mb"><div id="card" class="fcard" tabindex="0"></div>
- <div class="row c"><button id="fNo">Belum hafal</button><button id="fFlip">Balik</button><button id="fYes">Hafal ✓</button></div></div></dialog>
-
-<dialog id="dQris" class="glass modal"><div class="dh"><h2>Donasi &amp; Support (QRIS)</h2><button class="x" aria-label="Tutup">✕</button></div>
- <div class="mb"><div class="qbox" id="qbox"><img id="qimg" src="assets/qris-support.png" alt="QRIS Support Kamus Hukum"><div id="qph" hidden>Letakkan gambar QRIS Anda di <code>assets/qris-support.png</code></div></div>
+<dialog id="dDetail" class="glass drawer"><div class="dh"><h2 id="dT"></h2><button class="x">✕</button></div><div id="dB" class="read"></div></dialog>
+<dialog id="dFlash" class="glass modal"><div class="dh"><b id="fN"></b><button class="x">✕</button></div>
+ <div id="card" class="fcard" tabindex="0"></div>
+ <div class="row c"><button id="fNo">Belum hafal</button><button id="fFlip">Balik</button><button id="fYes">Hafal ✓</button></div></dialog>
+<dialog id="dQris" class="glass modal"><div class="dh"><h2>Donasi &amp; Support (QRIS)</h2><button class="x">✕</button></div>
+ <div class="qbox" id="qbox"><img id="qimg" src="assets/qris-support.png" alt="QRIS Support Kamus Hukum"><div id="qph" hidden>Letakkan gambar QRIS Anda di <code>assets/qris-support.png</code></div></div>
  <div class="row c"><button id="qz">🔍 Zoom QRIS</button><button id="qc">Salin Catatan Dukungan</button></div>
  <p class="muted">Dukungan bersifat sukarela dan tidak mengunci fitur apa pun.</p>
- <p class="credit">Dibuat &amp; dikurasi oleh <b>Nabil Rakha Haidar</b></p></div></dialog>
-
-<dialog id="dData" class="glass modal"><div class="dh"><h2>Data</h2><button class="x" aria-label="Tutup">✕</button></div>
- <div class="mb"><div class="row"><button id="ex">⬇ Export JSON</button><label class="btn">⬆ Import JSON<input id="im" type="file" accept=".json" hidden></label></div>
+ <p class="credit">Dibuat &amp; dikurasi oleh <b>Nabil Rakha Haidar</b></p></dialog>
+<dialog id="dData" class="glass modal"><div class="dh"><h2>Data</h2><button class="x">✕</button></div>
+ <div class="row"><button id="ex">⬇ Export JSON</button><label class="btn">⬆ Import JSON<input id="im" type="file" accept=".json" hidden></label></div>
  <p id="imMsg" class="muted"></p><h3>Tambah istilah custom</h3>
  <div class="frm"><input id="fi" placeholder="Istilah"><select id="fk"></select><textarea id="fa" placeholder="Arti"></textarea>
- <input id="fd" placeholder="Dasar hukum"><input id="fc" placeholder="Contoh kasus"><button id="fs">Simpan</button></div></div></dialog>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+ <input id="fd" placeholder="Dasar hukum"><input id="fc" placeholder="Contoh kasus"><button id="fs">Simpan</button></div></dialog>
+<div id="toast" class="toast"></div>
 <script src="js/data/batch-01.js" onerror="void 0"></script><script src="js/data/batch-02.js" onerror="void 0"></script>
 <script src="js/data/batch-03.js" onerror="void 0"></script><script src="js/data/batch-04.js" onerror="void 0"></script>
 <script src="js/data/batch-05.js" onerror="void 0"></script>
-<script src="js/data/index.js"></script><script src="js/fluid.js"></script><script src="js/app.js"></script></body></html>
+<script src="js/data/index.js"></script><script src="js/app.js"></script><script src="js/fluid.js"></script></body></html>
