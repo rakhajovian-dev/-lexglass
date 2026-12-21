@@ -18,12 +18,22 @@
 <header class="top wrap">
   <a class="brand" href="./">LexGlass</a>
   <nav>
-    <button id="tab-all" aria-pressed="true">Kamus</button>
     <button id="tab-saved" aria-pressed="false">Tersimpan <span id="count">0</span></button>
     <button id="theme"></button>
   </nav>
 </header>
+<nav class="menu row wrap" aria-label="Navigasi utama"><a href="#home">Home</a><a href="#kamus">Kamus</a><a href="#konsultasi">Konsultasi</a><a href="#contact">Contact</a></nav>
 <main class="wrap">
+<section id="view-home" class="page" hidden>
+  <h1>Selamat datang di LexGlass</h1>
+  <p>Kamus ringkas istilah hukum ekonomi syariah, perdata, dan bisnis, dengan contoh dan dasar hukumnya.</p>
+  <div class="actions"><a class="btn" href="#kamus">Buka Kamus</a><a class="btn" href="#konsultasi">Mulai Konsultasi</a></div>
+  <h2>Yang bisa Anda lakukan</h2>
+  <ul><li>Mencari istilah walau salah ketik, lalu menyaring menurut kategori, abjad, atau dasar hukum.</li>
+  <li>Membandingkan dua istilah dan memberi stabilo pada bacaan.</li>
+  <li>Menyimpan istilah dan mencocokkan kasus dengan isi kamus.</li></ul>
+</section>
+<div id="view-kamus" hidden>
 <!-- PENCARIAN: judul dan placeholder bisa diganti -->
   <section class="hero">
     <h1>Cari istilah hukum</h1>
@@ -38,6 +48,31 @@
   <div class="status"><p id="status" aria-live="polite"></p><button id="law" class="btn" hidden></button><button id="lock" class="btn" hidden></button><button id="clear" class="btn" hidden>Hapus semua</button></div>
   <ul id="grid" class="grid"></ul>
   <div id="empty" class="empty" hidden><p></p><button id="reset" class="btn">Lihat semua istilah</button></div>
+</div>
+<section id="view-konsultasi" class="page" hidden>
+  <h1>Konsultasi masalah</h1>
+  <p>Pencocokan dilakukan di perangkat Anda, hanya terhadap isi kamus ini.</p>
+  <form id="ask"><label for="case">Ceritakan masalahnya</label>
+  <textarea id="case" rows="4" required placeholder="Contoh: vendor terlambat mengirim barang dan mengabaikan somasi"></textarea>
+  <button class="btn">Cari rujukan</button></form>
+  <div id="answer" aria-live="polite"></div>
+</section>
+<section id="view-contact" class="page" hidden>
+  <h1>Contact</h1>
+  <p><b>Nabil Rakha Haidar</b><br>Email dan tautan publik: belum diisi.</p>
+  <h2>Donasi QRIS</h2>
+  <img id="qris" class="qris" alt="Kode QRIS donasi untuk Nabil Rakha Haidar">
+  <p id="qris-empty" class="qris" hidden>Gambar QRIS belum tersedia.</p>
+  <p>Nominal bebas. Periksa nama penerima di aplikasi pembayaran sebelum membayar, dan simpan bukti transaksi untuk konfirmasi.</p>
+  <h2>Kirim saran</h2>
+  <form id="feedback">
+    <label for="sender">Nama (opsional)</label><input id="sender" maxlength="60">
+    <label for="note">Saran</label><textarea id="note" rows="4" required minlength="10" maxlength="1000"></textarea>
+    <button class="btn">Simpan saran</button></form>
+  <p>Saran hanya tersimpan di browser ini. Agar sampai, salin atau unduh lalu kirimkan.</p>
+  <ul id="notes"></ul>
+  <div id="note-tools" class="actions" hidden><button class="btn" id="copy-notes">Salin ringkasan</button><button class="btn" id="save-notes">Unduh .txt</button><button class="btn" id="mail">Kirim lewat email</button><button class="btn" id="drop-notes">Hapus riwayat</button></div>
+</section>
 </main>
 <!-- FOOTER, panel detail, dan notifikasi -->
 <footer class="wrap">Ringkasan untuk belajar, bukan nasihat hukum. Periksa naskah resmi peraturan sebelum mengutip.</footer>
