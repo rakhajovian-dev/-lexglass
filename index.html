@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="id">
 <head>
-  
 <!-- PENGATURAN: judul tab, deskripsi, font, dan file yang dimuat -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +14,6 @@
 <script src="js/app.js" defer></script>
 </head>
 <body>
-  
 <!-- HEADER: nama aplikasi dan tombol navigasi -->
 <header class="top wrap">
   <a class="brand" href="./">LexGlass</a>
@@ -26,7 +24,6 @@
   </nav>
 </header>
 <main class="wrap">
-  
 <!-- PENCARIAN: judul dan placeholder bisa diganti -->
   <section class="hero">
     <h1>Cari istilah hukum</h1>
@@ -36,14 +33,12 @@
     </div>
     <div id="chips" class="row" role="group" aria-label="Kategori"></div>
   </section>
-  
 <!-- DAFTAR: diisi otomatis oleh js/app.js. Jangan ubah id -->
   <div id="az" class="row az" role="group" aria-label="Indeks abjad"></div>
   <div class="status"><p id="status" aria-live="polite"></p><button id="clear" class="btn" hidden>Hapus semua</button></div>
   <ul id="grid" class="grid"></ul>
   <div id="empty" class="empty" hidden><p></p><button id="reset" class="btn">Lihat semua istilah</button></div>
 </main>
-  
 <!-- FOOTER, panel detail, dan notifikasi -->
 <footer class="wrap">Ringkasan untuk belajar, bukan nasihat hukum. Periksa naskah resmi peraturan sebelum mengutip.</footer>
 <dialog id="detail" aria-labelledby="d-title"></dialog>
