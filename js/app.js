@@ -27,7 +27,7 @@ get(k, d) {
     return new Set(Array.isArray(v) ? v : [])
   };
 
-  const state = { q: '', cat: 'Semua', letter: '', saved: false, marks: read() };
+  const state = { q: '', cat: 'Semua', letter: '', saved: false, marks: read(), law: '', first: '', jump: false };
 
   const q = $('#q'), dialog = $('#detail');
   /* ===== 3. NOTIFIKASI. Angka 2200 = lama tampil (milidetik) ===== */
@@ -87,7 +87,7 @@ get(k, d) {
 
     const query = norm(state.q.trim());
 
-    const base = terms.filter(t => (!state.saved || state.marks.has(t.id)) && (state.cat === 'Semua' || t.cat === state.cat));
+    const base = terms.filter(t => (!state.saved || state.marks.has(t.id)) && (state.cat === 'Semua' || t.cat === state.cat) && (!state.law || t.basis.some(r => lawKeys(r).includes(state.law))));
 
     let list = base.filter(t => !state.letter || t.name[0] === state.letter);
 
@@ -100,6 +100,12 @@ get(k, d) {
     $('#grid').innerHTML = list.map(t => `<li class="card"><h2><button class="open" data-open="${t.id}">${t.name}</button></h2>${markButton(t)}<span class="cat">${CATS[t.cat]}</span><p class="snip">${t.summary}</p></li>`).join('');
 
     $('#status').textContent = `${list.length} istilah${state.saved ? ' tersimpan' : ''}`;
+
+    $('#law').hidden = !state.law;
+    $('#law').textContent = `Dasar hukum: ${state.law} ✕`;
+    $('#law').setAttribute('aria-label', `Hapus filter dasar hukum ${state.law}`);
+    $('#lock').hidden = !state.first;
+    $('#lock').textContent = state.first ? `Banding: ${byId(state.first).name} ✕` : '';
 
     $('#count').textContent = state.marks.size;
 
@@ -145,6 +151,11 @@ get(k, d) {
     dialog.classList.remove('closing');
     lastId = t.id;
     const on = state.marks.has(t.id);
+    const saved = readHl()[t.id] || [];
+    const paras = t.def.split('\n\n');
+    const cores = t.highlights || [sentences(paras[0])[0]];
+    const locked = state.first && state.first !== t.id ? byId(state.first) : null;
+    dialog.classList.remove('wide');
     const section = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
     const related = t.related.map(n => terms.find(x => x.name === n)).filter(Boolean)
       .map(x => `<button class="btn" data-open="${x.id}">${x.name}</button>`).join('');
@@ -154,14 +165,21 @@ get(k, d) {
       <button class="btn push" data-mark="${t.id}" aria-pressed="${on}">${on ? 'Tersimpan' : 'Simpan'}</button>
       <button class="btn" data-action="share">Bagikan</button>
     </header>
-    <article class="sheet">
+    <article class="sheet${showCore ? ' show-core' : ''}${marking ? ' marking' : ''}">
       <p class="cat">${CATS[t.cat]}</p>
       <h2 id="d-title" tabindex="-1">${t.name}</h2>
       <p class="cat" lang="mul">${t.alias}</p>
       <p id="d-summary" class="lead">${t.summary}</p>
-      ${section('Definisi dan catatan doktrinal', t.def.split('\n\n').map(p => `<p>${p}</p>`).join(''))}
-      ${section('Contoh penerapan', `<ol>${t.examples.map(x => `<li>${x}</li>`).join('')}</ol>`)}
-      ${section('Dasar hukum dan rujukan', `<ul class="ref">${t.basis.map(x => `<li>${x}</li>`).join('')}</ul>`)}
+      <div class="actions">
+        <button class="btn" data-action="compare">${locked ? `Bandingkan dengan ${locked.name}` : 'Bandingkan'}</button>
+        <button class="btn" data-action="core" aria-pressed="${showCore}">Stabilo inti</button>
+        <button class="btn" data-action="marking" aria-pressed="${marking}">Tandai sendiri</button>
+        <button class="btn" data-action="wipe">Bersihkan stabilo</button>
+      </div>
+      <div class="picker" hidden></div>
+      ${section('Definisi dan catatan doktrinal', paras.map(p => `<p>${paint(p, cores, saved)}</p>`).join(''))}
+      ${section('Contoh penerapan', `<ol>${t.examples.map(x => `<li>${paint(x, [], saved)}</li>`).join('')}</ol>`)}
+      ${section('Dasar hukum dan rujukan', `<ul class="ref">${t.basis.map(lawItem).join('')}</ul>`)}
       ${related ? section('Istilah terkait', `<div class="actions">${related}</div>`) : ''}
       <div class="actions"><button class="btn" data-action="copy">Salin definisi</button></div>
     </article>`;
@@ -171,6 +189,130 @@ get(k, d) {
     else dialog.querySelector('h2').focus({ preventScroll: true });
     dialog.querySelector('.sheet').scrollTop = 0;
     dialog.scrollTop = 0;
+  }
+
+  /* ===== 6B. DASAR HUKUM, BANDINGKAN, STABILO ===== */
+
+  // Kunci regulasi: pasal diabaikan agar satu peraturan terkelompok
+  const LAW = /KHES|KUH Perdata|UUD 1945|QS [A-Za-z-]+|Fatwa (?:DSN-)?MUI [\w/-]+|Putusan MK [\w/-]+|UU \d+\/\d{4}/g;
+  const lawKeys = ref => ref.match(LAW) || [ref];
+  const byId = id => terms.find(x => x.id === id);
+
+  const lawItem = ref => ref.split('; ').map(part => {
+    const [main, ...rest] = lawKeys(part);
+    const chips = rest.map(k => `<button class="btn" data-law="${k}">Juga: ${k}</button>`).join('');
+    return `<li><button class="link" data-law="${main}" title="Tampilkan istilah dengan rujukan ${main}">${part}</button> ${chips}</li>`;
+  }).join('');
+
+  // Stabilo manual: localStorage "lex-hl" = { idIstilah: [kalimat, ...] }
+  const readHl = () => {
+    const v = store.get('lex-hl', {});
+    return v && typeof v === 'object' ? v : {};
+  };
+  const sentences = text => text.split(/(?<=[.!?])(?<!\bv\.)\s+(?=[A-Z])/);
+  let showCore = false, marking = false;
+
+  // cores = frasa inti yang dibungkus <mark>; saved = kalimat yang ditandai pengguna
+  function paint(text, cores, saved) {
+    return sentences(text).map(s => {
+      const html = cores.reduce((out, c) => out.replace(c, `<mark>${c}</mark>`), s);
+      const on = saved.includes(s);
+      const attrs = marking ? ` role="button" tabindex="0" aria-pressed="${on}"` : '';
+      return `<span class="s${on ? ' on' : ''}" data-s${attrs}>${html}</span>`;
+    }).join(' ');
+  }
+
+  function toggleSentence(el) {
+    const t = current(), all = readHl(), set = new Set(all[t.id]);
+    const on = el.classList.toggle('on');
+    set[on ? 'add' : 'delete'](el.textContent);
+    all[t.id] = [...set];
+    el.setAttribute('aria-pressed', on);
+    store.set('lex-hl', JSON.stringify(all));
+  }
+
+  function showCompare(a, b) {
+    const name = t => `<span class="sr">${t.name}: </span>`;
+    const row = (title, get) => `<section><h3>${title}</h3><div class="pair">${[a, b].map(t => `<div>${name(t)}${get(t)}</div>`).join('')}</div></section>`;
+    const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    dialog.classList.add('wide');
+    dialog.innerHTML = `<header class="bar"><button class="btn" data-action="detail" autofocus>← Kembali</button>
+      <button class="btn push" data-action="unlock">Selesai membandingkan</button></header>
+      <article class="sheet cmp" data-side="0">
+        <h2 id="d-title" tabindex="-1">${a.name} dan ${b.name}</h2>
+        <div class="seg" role="group" aria-label="Istilah yang ditampilkan">${[a, b].map((t, i) => `<button data-side="${i}" aria-pressed="${!i}">${t.name}</button>`).join('')}</div>
+        <div class="pair heads" aria-hidden="true"><strong>${a.name}</strong><strong>${b.name}</strong></div>
+        ${row('Kategori dan padanan', t => `<p>${CATS[t.cat]}</p><p lang="mul">${t.alias}</p>`)}
+        ${row('Ringkasan', t => `<p>${t.summary}</p>`)}
+        ${row('Definisi', t => t.def.split('\n\n').map(p => `<p>${p}</p>`).join(''))}
+        ${row('Contoh penerapan', t => list(t.examples))}
+        ${row('Dasar hukum', t => list(t.basis))}
+      </article>`;
+    dialog.scrollTop = 0;
+    dialog.querySelector('h2').focus({ preventScroll: true });
+  }
+
+  function showPicker(a) {
+    const near = a.related.map(n => terms.find(x => x.name === n)).filter(Boolean);
+    const box = dialog.querySelector('.picker');
+    box.hidden = false;
+    box.innerHTML = `<p><b>${a.name}</b> dikunci. Pilih istilah kedua.</p>
+      <div class="actions">${near.map(x => `<button class="btn" data-cmp="${x.id}">${x.name}</button>`).join('')}</div>
+      <label>Atau pilih dari daftar <select><option value="">Pilih istilah</option>${terms.filter(x => x !== a).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select></label>
+      <button class="btn" data-action="unlock">Batal</button>`;
+    box.querySelector('select').onchange = e => e.target.value && showCompare(a, byId(e.target.value));
+    box.querySelector('button, select').focus();
+  }
+
+  // Menangani tombol fitur baru. Mengembalikan true bila sudah ditangani
+  function extraClick(b) {
+    const { law, cmp, side, action } = b.dataset, t = current();
+    if (law) {
+      Object.assign(state, { law, q: '', cat: 'Semua', letter: '', saved: false, jump: true });
+      q.value = '';
+      render();
+      closeSheet();
+    } else if (cmp) showCompare(byId(state.first), byId(cmp));
+    else if (side) {
+      b.closest('.cmp').dataset.side = side;
+      b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    } else if (action === 'compare') {
+      if (state.first && state.first !== t.id) showCompare(byId(state.first), t);
+      else {
+        state.first = t.id;
+        render();
+        showPicker(t);
+      }
+    } else if (action === 'detail') showDetail();
+    else if (action === 'unlock') {
+      state.first = '';
+      render();
+      showDetail();
+    } else if (action === 'core') {
+      showCore = !showCore;
+      dialog.querySelector('.sheet').classList.toggle('show-core', showCore);
+      b.setAttribute('aria-pressed', showCore);
+    } else if (action === 'marking') {
+      marking = !marking;
+      b.setAttribute('aria-pressed', marking);
+      dialog.querySelector('.sheet').classList.toggle('marking', marking);
+      dialog.querySelectorAll('[data-s]').forEach(el => {
+        if (!marking) return ['role', 'tabindex', 'aria-pressed'].forEach(a => el.removeAttribute(a));
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
+        el.setAttribute('aria-pressed', el.classList.contains('on'));
+      });
+    } else if (action === 'wipe') {
+      const all = readHl();
+      delete all[t.id];
+      store.set('lex-hl', JSON.stringify(all));
+      dialog.querySelectorAll('[data-s].on').forEach(el => {
+        el.classList.remove('on');
+        if (marking) el.setAttribute('aria-pressed', false);
+      });
+      toast('Stabilo istilah ini dibersihkan');
+    } else return false;
+    return true;
   }
 
   /* ===== 7. SALIN, BAGIKAN, SIMPAN ===== */
@@ -205,6 +347,9 @@ get(k, d) {
 
   document.addEventListener('click', e => {
 
+    const sentence = marking && e.target.closest('[data-s]');
+    if (sentence) return toggleSentence(sentence);
+
     const b = e.target.closest('button');
 
     if (!b) {
@@ -215,6 +360,8 @@ get(k, d) {
     }
 
     const { open, mark, cat, letter, action } = b.dataset;
+
+    if (extraClick(b)) return;
 
     if (open) location.hash = `istilah/${open}`;
     else if (mark) {
@@ -253,19 +400,29 @@ get(k, d) {
 
   });
 
+  $('#law').onclick = () => {
+    state.law = '';
+    render();
+    q.focus({ preventScroll: true });
+  };
+  $('#lock').onclick = () => {
+    state.first = '';
+    render();
+  };
+
   $('#tab-all').onclick = () => {
     state.saved = false;
     render()
   };
 
   $('#tab-saved').onclick = () => {
-    Object.assign(state, { saved: true, cat: 'Semua', letter: '', q: '' });
+    Object.assign(state, { saved: true, law: '', cat: 'Semua', letter: '', q: '' });
     q.value = '';
     render()
   };
 
   $('#reset').onclick = () => {
-    Object.assign(state, { saved: false, cat: 'Semua', letter: '', q: '' });
+    Object.assign(state, { saved: false, law: '', cat: 'Semua', letter: '', q: '' });
     q.value = '';
     render();
     q.focus()
@@ -291,6 +448,11 @@ get(k, d) {
   };
 
   document.addEventListener('keydown', e => {
+    if (marking && (e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-s]')) {
+      e.preventDefault();
+      toggleSentence(e.target);
+    }
+
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -311,6 +473,11 @@ get(k, d) {
     // Event close bersifat asinkron: abaikan bila sheet sudah dibuka lagi
     if (dialog.open) return;
     if (current()) history.replaceState(null, '', location.pathname + location.search);
+    if (state.jump) {
+      state.jump = false;
+      $('#az').scrollIntoView();
+      return $('#law').focus({ preventScroll: true });
+    }
     // Kembalikan fokus ke kartu tanpa menggeser posisi daftar
     if (document.activeElement === document.body) $(`.open[data-open="${lastId}"]`)?.focus({ preventScroll: true });
   });
