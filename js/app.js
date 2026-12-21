@@ -33,9 +33,12 @@ get(k, d) {
   /* ===== 3. NOTIFIKASI. Angka 2200 = lama tampil (milidetik) ===== */
 
   let timer;
+  const toastEl = $('#toast');
 
   function toast(msg) {
-    const t = $('#toast');
+    const t = toastEl;
+    // Saat sheet terbuka, toast ikut di dalamnya agar terbaca screen reader
+    (dialog.open ? dialog : document.body).append(t);
     t.textContent = msg;
     t.hidePopover?.();
     t.showPopover?.();
@@ -60,7 +63,7 @@ get(k, d) {
 
   function score(t, query) {
 
-    const name = norm(t.name), alias = norm(t.alias), all = norm([t.name, t.alias, t.def, CATS[t.cat]].join(' '));
+    const name = norm(t.name), alias = norm(t.alias), all = norm([t.name, t.alias, t.summary, t.def, ...t.examples, CATS[t.cat]].join(' '));
 
     if (name.startsWith(query)) return 5;
 
@@ -94,7 +97,7 @@ get(k, d) {
 
     $('#az').innerHTML = ['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => `<button data-letter="${l}" aria-pressed="${l === state.letter}" ${l && !base.some(t => t.name[0] === l) ? 'disabled' : ''}>${l || 'Semua'}</button>`).join('');
 
-    $('#grid').innerHTML = list.map(t => `<li class="card"><h2><button class="open" data-open="${t.id}">${t.name}</button></h2>${markButton(t)}<span class="cat">${CATS[t.cat]}</span><p class="snip">${t.def}</p></li>`).join('');
+    $('#grid').innerHTML = list.map(t => `<li class="card"><h2><button class="open" data-open="${t.id}">${t.name}</button></h2>${markButton(t)}<span class="cat">${CATS[t.cat]}</span><p class="snip">${t.summary}</p></li>`).join('');
 
     $('#status').textContent = `${list.length} istilah${state.saved ? ' tersimpan' : ''}`;
 
@@ -114,31 +117,62 @@ get(k, d) {
 
   }
 
-  /* ===== 6. PANEL DETAIL. Ubah urutan bagian detail di sini ===== */
+  /* ===== 6. SHEET DETAIL. Ubah urutan bagian bacaan di sini ===== */
 
   const current = () => terms.find(t => location.hash === `#istilah/${t.id}`);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let closing, lastId;
+
+  // Tutup dengan animasi. Durasi 180 harus sama dengan --t di style.css
+  function closeSheet() {
+    if (!dialog.open || closing) return;
+    dialog.classList.add('closing');
+    closing = setTimeout(finishClose, reduced.matches ? 0 : 180);
+  }
+
+  function finishClose() {
+    clearTimeout(closing);
+    closing = null;
+    dialog.classList.remove('closing');
+    dialog.close();
+  }
 
   function showDetail() {
-
     const t = current();
+    if (!t) return closeSheet();
+    clearTimeout(closing);
+    closing = null;
+    dialog.classList.remove('closing');
+    lastId = t.id;
+    const on = state.marks.has(t.id);
+    const section = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
+    const related = t.related.map(n => terms.find(x => x.name === n)).filter(Boolean)
+      .map(x => `<button class="btn" data-open="${x.id}">${x.name}</button>`).join('');
 
-    if (!t) {
-      dialog.close();
-      return
-    }
+    dialog.innerHTML = `<header class="bar">
+      <button class="btn" data-action="close" autofocus>← Kembali</button>
+      <button class="btn push" data-mark="${t.id}" aria-pressed="${on}">${on ? 'Tersimpan' : 'Simpan'}</button>
+      <button class="btn" data-action="share">Bagikan</button>
+    </header>
+    <article class="sheet">
+      <p class="cat">${CATS[t.cat]}</p>
+      <h2 id="d-title" tabindex="-1">${t.name}</h2>
+      <p class="cat" lang="mul">${t.alias}</p>
+      <p id="d-summary" class="lead">${t.summary}</p>
+      ${section('Definisi dan catatan doktrinal', t.def.split('\n\n').map(p => `<p>${p}</p>`).join(''))}
+      ${section('Contoh penerapan', `<ol>${t.examples.map(x => `<li>${x}</li>`).join('')}</ol>`)}
+      ${section('Dasar hukum dan rujukan', `<ul class="ref">${t.basis.map(x => `<li>${x}</li>`).join('')}</ul>`)}
+      ${related ? section('Istilah terkait', `<div class="actions">${related}</div>`) : ''}
+      <div class="actions"><button class="btn" data-action="copy">Salin definisi</button></div>
+    </article>`;
 
-    const related = t.related.map(n => terms.find(x => x.name === n)).map(x => `<button class="btn" data-open="${x.id}">${x.name}</button>`).join('');
-
-    dialog.innerHTML = `<button class="btn" data-action="close" autofocus>Tutup (Esc)</button>
-  <h2 id="d-title">${t.name}</h2><span class="cat">${CATS[t.cat]}</span><p lang="mul" dir="auto">${t.alias}</p>
-  <div class="actions"><button class="btn" data-action="copy">Salin definisi</button><button class="btn" data-mark="${t.id}" aria-pressed="${state.marks.has(t.id)}">${state.marks.has(t.id) ? 'Tersimpan' : 'Simpan'}</button><button class="btn" data-action="share">Bagikan tautan</button></div>
-  <h3>Definisi</h3><p>${t.def}</p><h3>Contoh penerapan</h3><p>${t.example}</p><h3>Dasar hukum</h3><p class="ref">${t.basis}</p>${related ? `<h3>Istilah terkait</h3><div class="actions">${related}</div>` : ''}`;
-
-    if (!dialog.open) dialog.showModal();
-
+    const wasOpen = dialog.open;
+    if (!wasOpen) dialog.showModal();
+    else dialog.querySelector('h2').focus({ preventScroll: true });
+    dialog.querySelector('.sheet').scrollTop = 0;
     dialog.scrollTop = 0;
-
   }
+
   /* ===== 7. SALIN, BAGIKAN, SIMPAN ===== */
 
   async function copy(text, message) {
@@ -174,7 +208,9 @@ get(k, d) {
     const b = e.target.closest('button');
 
     if (!b) {
-      if (e.target === dialog) dialog.close();
+      // Klik di luar kotak sheet (backdrop) menutup sheet
+      const r = dialog.getBoundingClientRect();
+      if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeSheet();
       return
     }
 
@@ -208,10 +244,10 @@ get(k, d) {
       render();
       $(`[data-letter="${letter}"]`).focus()
     }
-    else if (action === 'close') dialog.close();
+    else if (action === 'close') closeSheet();
     else if (action === 'copy') {
       const t = current();
-      copy(`${t.name}: ${t.def} (${t.basis})`, 'Definisi disalin')
+      copy(`${t.name}: ${t.def} (${t.basis.join('; ')})`, 'Definisi disalin')
     }
     else if (action === 'share') share(current());
 
@@ -258,18 +294,25 @@ get(k, d) {
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      dialog.close();
+      if (dialog.open) finishClose();
       q.focus();
       q.select()
     }
 
   });
 
+  // Esc: batalkan penutupan instan agar animasi sempat jalan
+  dialog.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeSheet();
+  });
+
   dialog.addEventListener('close', () => {
-    // Event close bersifat asinkron: abaikan bila laci sudah dibuka lagi
-
-    if (!dialog.open && current()) history.replaceState(null, '', location.pathname + location.search);
-
+    // Event close bersifat asinkron: abaikan bila sheet sudah dibuka lagi
+    if (dialog.open) return;
+    if (current()) history.replaceState(null, '', location.pathname + location.search);
+    // Kembalikan fokus ke kartu tanpa menggeser posisi daftar
+    if (document.activeElement === document.body) $(`.open[data-open="${lastId}"]`)?.focus({ preventScroll: true });
   });
 
   addEventListener('hashchange', showDetail);
