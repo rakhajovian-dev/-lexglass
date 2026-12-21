@@ -27,7 +27,7 @@ get(k, d) {
     return new Set(Array.isArray(v) ? v : [])
   };
 
-  const state = { q: '', cat: 'Semua', letter: '', saved: false, marks: read(), law: '', first: '', jump: false };
+  const state = { q: '', cat: 'Semua', letter: '', saved: false, marks: read(), law: '', first: '', jump: false, pick: false };
 
   const q = $('#q'), dialog = $('#detail');
   /* ===== 3. NOTIFIKASI. Angka 2200 = lama tampil (milidetik) ===== */
@@ -117,7 +117,7 @@ get(k, d) {
 
     $('#clear').textContent = 'Hapus semua';
 
-    $('#tab-all').setAttribute('aria-pressed', !state.saved);
+    
 
     $('#tab-saved').setAttribute('aria-pressed', state.saved);
 
@@ -171,7 +171,7 @@ get(k, d) {
       <p class="cat" lang="mul">${t.alias}</p>
       <p id="d-summary" class="lead">${t.summary}</p>
       <div class="actions">
-        <button class="btn" data-action="compare">${locked ? `Bandingkan dengan ${locked.name}` : 'Bandingkan'}</button>
+        <button class="btn" data-action="compare">${locked ? `Bandingkan dengan ${locked.name}` : state.first === t.id ? 'Pilih pembanding' : 'Bandingkan'}</button>
         <button class="btn" data-action="core" aria-pressed="${showCore}">Stabilo inti</button>
         <button class="btn" data-action="marking" aria-pressed="${marking}">Tandai sendiri</button>
         <button class="btn" data-action="wipe">Bersihkan stabilo</button>
@@ -189,6 +189,10 @@ get(k, d) {
     else dialog.querySelector('h2').focus({ preventScroll: true });
     dialog.querySelector('.sheet').scrollTop = 0;
     dialog.scrollTop = 0;
+    if (state.pick) {
+      state.pick = false;
+      showPicker(t);
+    }
   }
 
   /* ===== 6B. DASAR HUKUM, BANDINGKAN, STABILO ===== */
@@ -209,7 +213,7 @@ get(k, d) {
     const v = store.get('lex-hl', {});
     return v && typeof v === 'object' ? v : {};
   };
-  const sentences = text => text.split(/(?<=[.!?])(?<!\bv\.)\s+(?=[A-Z])/);
+  const sentences = text => text.split(/(?<=[.!?])(?<!\b(?:v|[Nn]o|Rp|dll|dkk)\.)\s+(?=[A-Z])/);
   let showCore = false, marking = false;
 
   // cores = frasa inti yang dibungkus <mark>; saved = kalimat yang ditandai pengguna
@@ -231,13 +235,17 @@ get(k, d) {
     store.set('lex-hl', JSON.stringify(all));
   }
 
+  const barSize = new ResizeObserver(([e]) => dialog.style.setProperty('--bar-h', `${e.target.offsetHeight}px`));
+
   function showCompare(a, b) {
+    state.first = ''; // kunci sudah terpakai, tombol #lock ikut hilang
+    render();
     const name = t => `<span class="sr">${t.name}: </span>`;
     const row = (title, get) => `<section><h3>${title}</h3><div class="pair">${[a, b].map(t => `<div>${name(t)}${get(t)}</div>`).join('')}</div></section>`;
     const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
     dialog.classList.add('wide');
     dialog.innerHTML = `<header class="bar"><button class="btn" data-action="detail" autofocus>← Kembali</button>
-      <button class="btn push" data-action="unlock">Selesai membandingkan</button></header>
+      <button class="btn push" data-action="close">Selesai membandingkan</button></header>
       <article class="sheet cmp" data-side="0">
         <h2 id="d-title" tabindex="-1">${a.name} dan ${b.name}</h2>
         <div class="seg" role="group" aria-label="Istilah yang ditampilkan">${[a, b].map((t, i) => `<button data-side="${i}" aria-pressed="${!i}">${t.name}</button>`).join('')}</div>
@@ -248,6 +256,8 @@ get(k, d) {
         ${row('Contoh penerapan', t => list(t.examples))}
         ${row('Dasar hukum', t => list(t.basis))}
       </article>`;
+    barSize.disconnect();
+    barSize.observe(dialog.querySelector('.bar'));
     dialog.scrollTop = 0;
     dialog.querySelector('h2').focus({ preventScroll: true });
   }
@@ -271,7 +281,15 @@ get(k, d) {
       Object.assign(state, { law, q: '', cat: 'Semua', letter: '', saved: false, jump: true });
       q.value = '';
       render();
-      closeSheet();
+      if (dialog.open) {
+        showPage('kamus');
+        closeSheet();
+      } else {
+        goTo('kamus');
+        state.jump = false;
+        $('#az').scrollIntoView();
+        $('#law').focus({ preventScroll: true });
+      }
     } else if (cmp) showCompare(byId(state.first), byId(cmp));
     else if (side) {
       b.closest('.cmp').dataset.side = side;
@@ -314,6 +332,125 @@ get(k, d) {
     } else return false;
     return true;
   }
+
+  /* ===== 6C. HALAMAN, KONSULTASI, CONTACT ===== */
+
+  const CONTACT_EMAIL = ''; // isi email publik di sini agar tombol "Kirim lewat email" muncul
+  const PAGES = ['home', 'kamus', 'konsultasi', 'contact'];
+  let page = '';
+
+  function showPage(name) {
+    if (name === page) return;
+    page = name;
+    PAGES.forEach(p => $(`#view-${p}`).hidden = p !== name);
+    document.querySelectorAll('.menu a').forEach(a =>
+      a.hash === `#${name}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0);
+  }
+
+  function goTo(name) {
+    if (location.hash !== `#${name}`) history.pushState(null, '', `#${name}`);
+    showPage(name);
+  }
+
+  function route() {
+    const h = location.hash.slice(1);
+    if (PAGES.includes(h) || !h) showPage(h || 'home');
+    else if (!page) showPage('kamus'); // tautan langsung #istilah/<id>
+    showDetail();
+  }
+
+  // Konsultasi: hanya mencocokkan kata dengan isi terms.js, tidak membuat jawaban baru
+  const STOP = new Set('saya aku kami kita anda dia mereka yang dan atau di ke dari pada untuk dengan tanpa oleh ini itu tidak belum sudah telah akan bisa dapat harus ada adalah jika kalau karena agar lalu juga tetapi tapi namun apa apakah bagaimana mengapa siapa kapan cara masalah hukum orang pihak sebagai dalam secara lebih sangat hanya sebuah seorang punya ingin mau minta mohon tolong'.split(' '));
+  const stem = w => {
+    let s = w.replace(/(nya|lah|kah)$/, '');
+    if (s.length > 5) s = s.replace(/^(meng|meny|mem|men|me|ber|ter|di)/, '').replace(/(kan|an)$/, '');
+    return s;
+  };
+  const words = text => [...new Set((norm(text).match(/[a-z0-9]+/g) || []).filter(w => w.length > 1 && !STOP.has(w)).map(stem))];
+  const index = terms.map(t => ({
+    t,
+    phrases: [t.name, ...t.alias.split(',')].map(p => norm(p).trim()).filter(p => /^[a-z]/.test(p)),
+    fields: [[t.name, 4], [t.alias, 3], [t.summary, 2], [[t.def, ...t.examples, ...t.basis].join(' '), 1]].map(([x, w]) => [new Set(words(x)), w])
+  }));
+
+  function consult(text) {
+    const asked = words(text), plain = ` ${(norm(text).match(/[a-z0-9]+/g) || []).join(' ')} `;
+    // Kata yang muncul di lebih dari 6 istilah terlalu umum untuk dihitung
+    const useful = asked.filter(w => index.filter(e => e.fields.some(f => f[0].has(w))).length <= 6);
+    return index.map(e => {
+      const direct = e.phrases.some(p => plain.includes(` ${p} `));
+      let score = direct ? 8 : 0, hits = 0;
+      useful.forEach(w => {
+        const field = e.fields.find(f => f[0].has(w));
+        if (field) { score += field[1]; hits++; }
+      });
+      // AMBANG: sebut istilahnya, atau minimal 2 kata cocok (>= 30% isi kasus) dan skor >= 4
+      const pass = direct || (hits >= 2 && score >= 4 && hits / asked.length >= 0.3);
+      return { t: e.t, score: pass ? score : 0 };
+    }).filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.t);
+  }
+
+  $('#ask').onsubmit = e => {
+    e.preventDefault();
+    const found = consult($('#case').value);
+    $('#answer').innerHTML = found.length
+      ? `<p>${found.length} istilah yang mungkin terkait. Ini rujukan kamus, bukan nasihat hukum atas kasus Anda.</p>` +
+        found.map(t => `<article class="card"><h2>${t.name}</h2><p>${t.def.split('\n\n')[0]}</p>
+          <p><b>Contoh:</b> ${t.examples[0]}</p><ul class="ref">${t.basis.map(lawItem).join('')}</ul>
+          <div class="actions"><button class="btn" data-open="${t.id}">Buka detail</button><button class="btn" data-pick="${t.id}">Bandingkan</button></div></article>`).join('')
+      : `<p><b>Materi ini belum tersedia di kamus lokal.</b> Coba sebutkan kata kunci yang ada, misalnya:</p>
+         <div class="actions">${['Wanprestasi', 'Murabahah', 'Perbuatan Melawan Hukum', 'Fidusia', 'Klausula Baku'].map(k => `<button class="btn" data-key="${k}">${k}</button>`).join('')}</div>`;
+  };
+
+  // Saran: tersimpan di localStorage "lex-feedback", tidak terkirim otomatis
+  const readNotes = () => {
+    const v = store.get('lex-feedback', []);
+    return Array.isArray(v) ? v : [];
+  };
+  const summary = () => readNotes().map(n => `${n.date} | ${n.name || 'Anonim'}\n${n.text}`).join('\n\n');
+
+  function drawNotes() {
+    const notes = readNotes();
+    $('#notes').replaceChildren(...notes.map(n => {
+      const li = document.createElement('li');
+      li.textContent = `${n.date}, ${n.name || 'Anonim'}: ${n.text}`;
+      return li;
+    }));
+    $('#note-tools').hidden = !notes.length;
+    $('#mail').hidden = !CONTACT_EMAIL;
+  }
+
+  $('#feedback').onsubmit = e => {
+    e.preventDefault();
+    const text = $('#note').value.trim();
+    if (text.length < 10) return toast('Saran minimal 10 karakter');
+    const note = { date: new Date().toLocaleDateString('id-ID'), name: $('#sender').value.trim(), text };
+    store.set('lex-feedback', JSON.stringify([note, ...readNotes()].slice(0, 50)));
+    e.target.reset();
+    drawNotes();
+    toast('Saran disimpan di perangkat ini');
+  };
+  $('#copy-notes').onclick = () => copy(summary(), 'Ringkasan disalin');
+  $('#save-notes').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([summary()], { type: 'text/plain' }));
+    a.download = 'saran-lexglass.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('#mail').onclick = () => location.href = `mailto:${CONTACT_EMAIL}?subject=Saran%20LexGlass&body=${encodeURIComponent(summary().slice(0, 1500))}`;
+  $('#drop-notes').onclick = () => {
+    store.set('lex-feedback', '[]');
+    drawNotes();
+    toast('Riwayat saran dihapus');
+  };
+  $('#qris').onerror = () => {
+    $('#qris').hidden = true;
+    $('#qris-empty').hidden = false;
+  };
+  $('#qris').src = 'assets/qris.png';
+  $('.menu a[href="#kamus"]').onclick = () => { state.saved = false; render(); };
 
   /* ===== 7. SALIN, BAGIKAN, SIMPAN ===== */
 
@@ -361,6 +498,17 @@ get(k, d) {
 
     const { open, mark, cat, letter, action } = b.dataset;
 
+    if (b.dataset.key) {
+      $('#case').value = b.dataset.key;
+      return $('#ask').requestSubmit();
+    }
+    if (b.dataset.pick) {
+      state.first = b.dataset.pick;
+      state.pick = true;
+      render();
+      location.hash = `istilah/${b.dataset.pick}`;
+      return;
+    }
     if (extraClick(b)) return;
 
     if (open) location.hash = `istilah/${open}`;
@@ -410,15 +558,11 @@ get(k, d) {
     render();
   };
 
-  $('#tab-all').onclick = () => {
-    state.saved = false;
-    render()
-  };
-
   $('#tab-saved').onclick = () => {
     Object.assign(state, { saved: true, law: '', cat: 'Semua', letter: '', q: '' });
     q.value = '';
-    render()
+    render();
+    goTo('kamus');
   };
 
   $('#reset').onclick = () => {
@@ -457,6 +601,7 @@ get(k, d) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (dialog.open) finishClose();
+      goTo('kamus');
       q.focus();
       q.select()
     }
@@ -472,7 +617,7 @@ get(k, d) {
   dialog.addEventListener('close', () => {
     // Event close bersifat asinkron: abaikan bila sheet sudah dibuka lagi
     if (dialog.open) return;
-    if (current()) history.replaceState(null, '', location.pathname + location.search);
+    if (current()) history.replaceState(null, '', `#${page}`);
     if (state.jump) {
       state.jump = false;
       $('#az').scrollIntoView();
@@ -482,7 +627,7 @@ get(k, d) {
     if (document.activeElement === document.body) $(`.open[data-open="${lastId}"]`)?.focus({ preventScroll: true });
   });
 
-  addEventListener('hashchange', showDetail);
+  addEventListener('hashchange', route);
 
   addEventListener('storage', () => {
     state.marks = read();
@@ -509,6 +654,7 @@ get(k, d) {
 
   label();
   render();
-  showDetail();
+  drawNotes();
+  route();
 
 })();
