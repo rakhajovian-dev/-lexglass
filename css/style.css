@@ -351,3 +351,31 @@ button:not(.open):active:not(:disabled) { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) {
   *, *::backdrop { animation: none !important; transition: none !important; }
 }
+
+/* ===== 11. DASAR HUKUM, BANDINGKAN, STABILO ===== */
+:root { --hl: #fdeea3; }
+:root[data-theme=dark] { --hl: #564a12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --hl: #564a12; } }
+.status { flex-wrap: wrap; gap: 8px; }
+.status p { margin-right: auto; }
+.link { padding: 0; border: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+mark { background: none; color: inherit; }
+.show-core mark, .s.on, .s.on mark { background: var(--hl); border-radius: 3px; }
+.marking .s { cursor: pointer; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
+.picker { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 16px; }
+.picker select { font: inherit; max-width: 100%; margin: 12px 8px 0 0; padding: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seg { display: flex; gap: 6px; margin-top: 16px; }
+.seg button { flex: 1; border-color: var(--line); }
+.pair { display: grid; gap: 24px; }
+.heads { display: none; }
+.cmp[data-side="0"] .pair > div:nth-child(2), .cmp[data-side="1"] .pair > div:nth-child(1) { display: none; }
+@media (min-width: 768px) {
+  dialog.wide { width: min(960px, calc(100% - 48px)); }
+  .wide .sheet { max-width: none; }
+  .sheet .seg { display: none; }
+  .pair { grid-template-columns: 1fr 1fr; }
+  .heads { display: grid; margin-top: 16px; }
+  .cmp[data-side] .pair > div:nth-child(n) { display: block; }
+}
+.seg { position: sticky; top: 59px; background: var(--surface); padding-block: 8px; }
