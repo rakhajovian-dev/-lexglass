@@ -1,7 +1,8 @@
 /* CARA MENAMBAH ISTILAH: salin satu blok [ ... ], isi berurutan:
    1 nama (unik)   2 kategori (daftarkan juga di CATS, js/app.js)   3 padanan/sinonim
    4 ringkasan 1 kalimat   5 definisi (\n\n = paragraf baru)   6 [contoh, contoh]
-   7 [dasar hukum utama, rujukan lain]   8 [istilah terkait, sama persis dengan nama] */
+   7 [dasar hukum utama, rujukan lain]   8 [istilah terkait, sama persis dengan nama]
+   9 (opsional) [frasa inti untuk stabilo; harus persis ada di definisi, dalam satu kalimat] */
 const S = 'Syariah', P = 'Perdata', B = 'Bisnis';
 window.TERMS = [
 ["Akad", S, "عقد (‘aqd), contract, perjanjian syariah",
@@ -18,7 +19,8 @@ window.TERMS = [
   ["Bank membeli motor Rp20 juta lalu menjualnya kepada nasabah Rp23 juta secara angsuran.",
    "Koperasi syariah membeli mesin jahit, lalu menjualnya kepada anggota dengan cicilan tetap."],
   ["Fatwa DSN-MUI 04/DSN-MUI/IV/2000", "KHES Pasal 20 angka 6"],
-  ["Akad","Riba"]],
+  ["Akad","Riba"],
+  ["menyebutkan harga perolehan"]],
 
 ["Mudharabah", S, "مضاربة, qiradh, bagi hasil, trust financing",
   "Kerja sama modal dan keahlian dengan bagi hasil.",
@@ -26,7 +28,8 @@ window.TERMS = [
   ["Deposito syariah: nasabah sebagai pemilik dana, bank sebagai pengelola.",
    "Investor mendanai warung makan; usaha merugi tanpa kelalaian, sehingga investor menanggung rugi modal."],
   ["Fatwa DSN-MUI 07/DSN-MUI/IV/2000", "KHES Pasal 20 angka 4"],
-  ["Musyarakah","Akad"]],
+  ["Musyarakah","Akad"],
+  ["Keuntungan dibagi menurut nisbah"]],
 
 ["Musyarakah", S, "مشاركة, syirkah, partnership, kongsi",
   "Kongsi modal dengan untung dan risiko bersama.",
@@ -114,7 +117,8 @@ window.TERMS = [
   ["Vendor tidak mengirim barang sampai tenggat dan tetap diam setelah disomasi.",
    "Kontraktor menyelesaikan bangunan dengan material di bawah spesifikasi."],
   ["KUH Perdata Pasal 1238 dan 1243", "KUH Perdata Pasal 1266 dan 1267"],
-  ["Perikatan","Force Majeure","Perbuatan Melawan Hukum"]],
+  ["Perikatan","Force Majeure","Perbuatan Melawan Hukum"],
+  ["Kelalaian debitur memenuhi kewajiban"]],
 
 ["Perbuatan Melawan Hukum", P, "PMH, onrechtmatige daad, tort",
   "Perbuatan salah yang merugikan orang lain.",
@@ -122,7 +126,8 @@ window.TERMS = [
   ["Limbah pabrik mencemari kolam warga sehingga ikan mati.",
    "Seseorang menyebarkan data pribadi tetangga sehingga menimbulkan kerugian."],
   ["KUH Perdata Pasal 1365", "KUH Perdata Pasal 1366 dan 1367"],
-  ["Wanprestasi"]],
+  ["Wanprestasi"],
+  ["wajib mengganti kerugian"]],
 
 ["Force Majeure", P, "overmacht, keadaan memaksa, keadaan kahar",
   "Keadaan kahar yang membebaskan dari ganti rugi.",
@@ -203,5 +208,5 @@ window.TERMS = [
    "Asosiasi usaha menguji peraturan menteri ke Mahkamah Agung."],
   ["UUD 1945 Pasal 24A ayat (1) dan 24C ayat (1)", "UU 24/2003 tentang Mahkamah Konstitusi"],
   ["Asas Legalitas"]]
-].map(([name, cat, alias, summary, def, examples, basis, related]) =>
-  ({ name, cat, alias, summary, def, examples, basis, related, id: name.toLowerCase().replaceAll(' ', '-') }));
+].map(([name, cat, alias, summary, def, examples, basis, related, highlights]) =>
+  ({ name, cat, alias, summary, def, examples, basis, related, highlights, id: name.toLowerCase().replaceAll(' ', '-') }));
