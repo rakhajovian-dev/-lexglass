@@ -1,45 +1,207 @@
-/* CARA MENAMBAH ISTILAH: salin satu blok [ ... ], lalu isi berurutan:
-   nama, kategori, padanan/sinonim, definisi, contoh, dasar hukum, [istilah terkait]
-   - Nama harus unik. Istilah terkait harus sama persis dengan nama yang ada.
-   - Kategori baru juga harus didaftarkan di CATS (js/app.js).
-   - Pisahkan tiap blok dengan koma. */
-// [istilah, kategori, padanan/sinonim, definisi, contoh, dasar hukum, istilah terkait]
-/* Singkatan kategori */
-const S='Syariah', P='Perdata', B='Bisnis';
-window.TERMS=[
- 
-/* --- Hukum Ekonomi Syariah --- */
-['Akad',S,'عقد (‘aqd), contract, perjanjian syariah','Kesepakatan para pihak untuk melakukan atau tidak melakukan perbuatan hukum tertentu menurut prinsip syariah.','Nasabah dan bank syariah menandatangani akad sebelum pembiayaan dicairkan.','KHES Pasal 20 angka 1; UU 21/2008 Pasal 1 angka 13',['Murabahah','Perikatan']],
-['Murabahah',S,'مرابحة, cost-plus sale, jual beli margin','Jual beli dengan menyebutkan harga perolehan kepada pembeli, yang membayarnya dengan harga lebih tinggi sebagai keuntungan yang disepakati.','Bank membeli motor Rp20 juta lalu menjualnya kepada nasabah Rp23 juta secara angsuran.','Fatwa DSN-MUI 04/DSN-MUI/IV/2000',['Akad','Riba']],
-['Mudharabah',S,'مضاربة, qiradh, bagi hasil, trust financing','Kerja sama usaha antara pemilik modal dan pengelola. Keuntungan dibagi menurut nisbah; kerugian finansial ditanggung pemilik modal, kecuali pengelola lalai atau melanggar.','Deposito syariah: nasabah sebagai pemilik dana, bank sebagai pengelola.','Fatwa DSN-MUI 07/DSN-MUI/IV/2000',['Musyarakah','Akad']],
-['Musyarakah',S,'مشاركة, syirkah, partnership, kongsi','Kerja sama dua pihak atau lebih yang sama-sama menyertakan modal, dengan pembagian keuntungan sesuai kesepakatan dan kerugian sesuai porsi modal.','Bank dan pengusaha bersama-sama membiayai proyek perumahan.','Fatwa DSN-MUI 08/DSN-MUI/IV/2000',['Mudharabah','Akad']],
-['Ijarah',S,'إجارة, leasing, sewa, upah','Pemindahan hak guna atas barang atau jasa dalam waktu tertentu dengan pembayaran sewa atau upah, tanpa pemindahan kepemilikan.','Menyewa ruko selama dua tahun melalui pembiayaan bank syariah.','Fatwa DSN-MUI 09/DSN-MUI/IV/2000',['Akad','Wakalah']],
-['Wakalah',S,'وكالة, agency, pemberian kuasa','Pelimpahan kuasa dari satu pihak kepada pihak lain untuk hal yang boleh diwakilkan.','Bank memberi kuasa kepada nasabah untuk membeli barang dari pemasok atas nama bank.','Fatwa DSN-MUI 10/DSN-MUI/IV/2000',['Akad','Murabahah']],
-['Kafalah',S,'كفالة, guarantee, penjaminan','Jaminan dari penanggung kepada pihak ketiga untuk memenuhi kewajiban pihak yang ditanggung.','Bank syariah menerbitkan garansi bagi kontraktor peserta tender.','Fatwa DSN-MUI 11/DSN-MUI/IV/2000',['Rahn','Akad']],
-['Rahn',S,'رهن, gadai syariah, collateral','Penahanan barang milik peminjam sebagai jaminan atas utang.','Menggadaikan emas di Pegadaian Syariah untuk memperoleh pinjaman.','Fatwa DSN-MUI 25/DSN-MUI/III/2002',['Kafalah','Fidusia']],
-['Salam',S,'سلم, forward sale, pesanan bayar di muka','Jual beli barang pesanan dengan pembayaran penuh di muka dan penyerahan barang kemudian.','Pedagang membayar petani sekarang untuk beras yang diserahkan saat panen.','Fatwa DSN-MUI 05/DSN-MUI/IV/2000',['Istishna','Akad']],
-['Istishna',S,'استصناع, manufacturing contract, pesan buat','Jual beli dalam bentuk pemesanan pembuatan barang dengan kriteria dan cara pembayaran yang disepakati.','Memesan rumah yang baru akan dibangun dengan pembayaran bertahap.','Fatwa DSN-MUI 06/DSN-MUI/IV/2000',['Salam','Akad']],
-['Riba',S,'ربا, usury, bunga','Tambahan yang tidak sah, antara lain dalam pinjam-meminjam yang mensyaratkan pengembalian melebihi pokok karena berjalannya waktu.','Pinjaman Rp1 juta yang disyaratkan kembali Rp1,2 juta.','QS Al-Baqarah: 275; UU 21/2008 Penjelasan Pasal 2; Fatwa MUI 1/2004',['Gharar','Murabahah']],
-['Gharar',S,'غرر, uncertainty, ketidakpastian','Transaksi yang objeknya tidak jelas, tidak dimiliki, tidak diketahui keberadaannya, atau tidak dapat diserahkan saat akad, kecuali diatur lain dalam syariah.','Menjual ikan yang masih berada di laut lepas.','UU 21/2008 Penjelasan Pasal 2',['Riba','Akad']],
- 
-/* --- Perdata --- */
-['Perikatan',P,'verbintenis, obligation','Hubungan hukum yang menimbulkan hak dan kewajiban atas suatu prestasi, lahir dari perjanjian atau undang-undang.','Penjual wajib menyerahkan barang dan pembeli wajib membayar.','KUH Perdata Pasal 1233–1234',['Wanprestasi','Novasi']],
-['Wanprestasi',P,'ingkar janji, cidera janji, breach of contract','Kelalaian debitur memenuhi kewajiban dalam perikatan: tidak berprestasi, terlambat, keliru, atau melakukan yang dilarang.','Vendor tidak mengirim barang sampai tenggat dan tetap diam setelah disomasi.','KUH Perdata Pasal 1238 dan 1243',['Perikatan','Force Majeure','Perbuatan Melawan Hukum']],
-['Perbuatan Melawan Hukum',P,'PMH, onrechtmatige daad, tort','Perbuatan yang melanggar hukum, hak orang lain, kesusilaan, atau kepatutan, sehingga pelakunya wajib mengganti kerugian yang timbul karena kesalahannya.','Limbah pabrik mencemari kolam warga sehingga ikan mati.','KUH Perdata Pasal 1365',['Wanprestasi']],
-['Force Majeure',P,'overmacht, keadaan memaksa, keadaan kahar','Peristiwa di luar kendali dan tidak terduga yang menghalangi debitur berprestasi sehingga ia dapat dibebaskan dari ganti rugi.','Gempa merusak gudang sehingga pengiriman tidak mungkin dilakukan.','KUH Perdata Pasal 1244–1245',['Wanprestasi']],
-['Novasi',P,'pembaruan utang, novation','Penggantian perikatan lama dengan yang baru, baik objek, debitur, maupun krediturnya.','Utang barang disepakati diganti menjadi utang uang.','KUH Perdata Pasal 1413',['Perikatan','Subrogasi']],
-['Subrogasi',P,'subrogation, penggantian kreditur','Perpindahan hak kreditur kepada pihak ketiga yang membayar utang debitur.','Penjamin melunasi utang lalu berhak menagih debitur.','KUH Perdata Pasal 1400',['Novasi','Kafalah']],
- 
-/* --- Bisnis / Kontrak --- */
-['Fidusia',B,'fiduciary transfer, jaminan fidusia','Pengalihan hak kepemilikan atas benda atas dasar kepercayaan, sedangkan bendanya tetap dikuasai pemilik semula.','Mobil kredit dipakai debitur, tetapi dijaminkan kepada perusahaan pembiayaan.','UU 42/1999 Pasal 1',['Rahn','Wanprestasi']],
-['Perseroan Terbatas',B,'PT, limited liability company','Badan hukum berupa persekutuan modal yang didirikan berdasarkan perjanjian, atau badan hukum perorangan yang memenuhi kriteria usaha mikro dan kecil.','Dua pendiri membuat akta notaris dan memperoleh pengesahan menteri.','UU 40/2007 Pasal 1 angka 1 sebagaimana diubah UU 6/2023',['Kepailitan']],
-['Kepailitan',B,'bankruptcy, pailit','Sita umum atas seluruh kekayaan debitur pailit yang diurus kurator di bawah pengawasan hakim pengawas.','Debitur dengan dua kreditur atau lebih tidak membayar satu utang yang jatuh tempo.','UU 37/2004 Pasal 1 angka 1 dan Pasal 2',['Perseroan Terbatas']],
-['Klausula Baku',B,'standard clause, perjanjian baku','Aturan atau syarat yang disiapkan sepihak oleh pelaku usaha dan wajib dipenuhi konsumen.','Tulisan “barang yang dibeli tidak dapat dikembalikan” pada nota.','UU 8/1999 Pasal 1 angka 10 dan Pasal 18',['Perikatan']],
-['Arbitrase',B,'arbitration, تحكيم (tahkim), Basyarnas','Penyelesaian sengketa perdata di luar peradilan umum berdasarkan perjanjian arbitrase tertulis.','Sengketa kontrak konstruksi diputus arbiter BANI.','UU 30/1999 Pasal 1 angka 1',['Wanprestasi','Akad']],
- 
-/* --- Pidana dan Tata Negara --- */
-['Asas Legalitas','Pidana','nullum delictum, principle of legality','Tidak ada perbuatan yang dapat dipidana kecuali atas kekuatan aturan pidana yang telah ada sebelum perbuatan dilakukan.','Perbuatan yang baru dilarang hari ini tidak dapat menjerat pelaku kemarin.','UU 1/2023 (KUHP) Pasal 1 ayat (1)',[]],
-['Uji Materiil','Tata Negara','judicial review, pengujian undang-undang','Pengujian isi peraturan terhadap peraturan yang lebih tinggi.','Warga memohon Mahkamah Konstitusi menguji pasal undang-undang terhadap UUD.','UUD 1945 Pasal 24A ayat (1) dan 24C ayat (1)',[]]
- 
-/* Mengubah daftar di atas menjadi objek. Umumnya tidak perlu diubah */
-].map(([name,cat,alias,def,example,basis,related])=>({name,cat,alias,def,example,basis,related,id:name.toLowerCase().replaceAll(' ','-')}));
+/* CARA MENAMBAH ISTILAH: salin satu blok [ ... ], isi berurutan:
+   1 nama (unik)   2 kategori (daftarkan juga di CATS, js/app.js)   3 padanan/sinonim
+   4 ringkasan 1 kalimat   5 definisi (\n\n = paragraf baru)   6 [contoh, contoh]
+   7 [dasar hukum utama, rujukan lain]   8 [istilah terkait, sama persis dengan nama] */
+const S = 'Syariah', P = 'Perdata', B = 'Bisnis';
+window.TERMS = [
+["Akad", S, "عقد (‘aqd), contract, perjanjian syariah",
+  "Kesepakatan syariah yang melahirkan hak dan kewajiban.",
+  "Kesepakatan para pihak untuk melakukan atau tidak melakukan perbuatan hukum tertentu menurut prinsip syariah.\n\nRukunnya meliputi para pihak, objek, tujuan pokok, dan kesepakatan. Akad berbeda dari janji sepihak (wa‘d) karena mengikat secara timbal balik.",
+  ["Nasabah dan bank syariah menandatangani akad sebelum pembiayaan dicairkan.",
+   "Akad ditinjau ulang karena objeknya ternyata dilarang syariah, sehingga tidak sah."],
+  ["KHES Pasal 20 angka 1; UU 21/2008 Pasal 1 angka 13", "KHES Pasal 22"],
+  ["Murabahah","Perikatan"]],
+
+["Murabahah", S, "مرابحة, cost-plus sale, jual beli margin",
+  "Jual beli dengan harga perolehan dan margin yang terbuka.",
+  "Jual beli dengan menyebutkan harga perolehan kepada pembeli, yang membayarnya dengan harga lebih tinggi sebagai keuntungan yang disepakati.\n\nPenjual harus lebih dulu memiliki barang. Margin adalah bagian harga, sehingga utang tidak bertambah hanya karena waktu.",
+  ["Bank membeli motor Rp20 juta lalu menjualnya kepada nasabah Rp23 juta secara angsuran.",
+   "Koperasi syariah membeli mesin jahit, lalu menjualnya kepada anggota dengan cicilan tetap."],
+  ["Fatwa DSN-MUI 04/DSN-MUI/IV/2000", "KHES Pasal 20 angka 6"],
+  ["Akad","Riba"]],
+
+["Mudharabah", S, "مضاربة, qiradh, bagi hasil, trust financing",
+  "Kerja sama modal dan keahlian dengan bagi hasil.",
+  "Kerja sama usaha antara pemilik modal dan pengelola. Keuntungan dibagi menurut nisbah; kerugian finansial ditanggung pemilik modal, kecuali pengelola lalai atau melanggar.\n\nNisbah dinyatakan sebagai persentase keuntungan, bukan nominal pasti. Pada mudharabah muqayyadah, pemilik modal membatasi jenis usaha.",
+  ["Deposito syariah: nasabah sebagai pemilik dana, bank sebagai pengelola.",
+   "Investor mendanai warung makan; usaha merugi tanpa kelalaian, sehingga investor menanggung rugi modal."],
+  ["Fatwa DSN-MUI 07/DSN-MUI/IV/2000", "KHES Pasal 20 angka 4"],
+  ["Musyarakah","Akad"]],
+
+["Musyarakah", S, "مشاركة, syirkah, partnership, kongsi",
+  "Kongsi modal dengan untung dan risiko bersama.",
+  "Kerja sama dua pihak atau lebih yang sama-sama menyertakan modal, dengan pembagian keuntungan sesuai kesepakatan dan kerugian sesuai porsi modal.\n\nSemua mitra dapat ikut mengelola. Varian mutanaqisah mengalihkan porsi satu mitra secara bertahap kepada mitra lain.",
+  ["Bank dan pengusaha bersama-sama membiayai proyek perumahan.",
+   "Nasabah mencicil porsi rumah milik bank sambil membayar sewa atas porsi tersebut."],
+  ["Fatwa DSN-MUI 08/DSN-MUI/IV/2000", "Fatwa DSN-MUI 73/DSN-MUI/XI/2008"],
+  ["Mudharabah","Akad"]],
+
+["Ijarah", S, "إجارة, leasing, sewa, upah",
+  "Sewa manfaat barang atau jasa.",
+  "Pemindahan hak guna atas barang atau jasa dalam waktu tertentu dengan pembayaran sewa atau upah, tanpa pemindahan kepemilikan.\n\nYang dialihkan adalah manfaat, bukan benda. Ijarah muntahiyah bittamlik disertai janji pemindahan kepemilikan di akhir masa sewa.",
+  ["Menyewa ruko selama dua tahun melalui pembiayaan bank syariah.",
+   "Perusahaan menyewa alat berat dengan opsi kepemilikan setelah masa sewa berakhir."],
+  ["Fatwa DSN-MUI 09/DSN-MUI/IV/2000", "Fatwa DSN-MUI 27/DSN-MUI/III/2002"],
+  ["Akad","Wakalah"]],
+
+["Wakalah", S, "وكالة, agency, pemberian kuasa",
+  "Pemberian kuasa menurut prinsip syariah.",
+  "Pelimpahan kuasa dari satu pihak kepada pihak lain untuk hal yang boleh diwakilkan.\n\nDapat disertai imbalan (wakalah bil ujrah). Wakil bertindak dalam batas kuasa dan memegang amanah.",
+  ["Bank memberi kuasa kepada nasabah untuk membeli barang dari pemasok atas nama bank.",
+   "Peserta asuransi syariah menguasakan pengelolaan dana kepada perusahaan dengan ujrah."],
+  ["Fatwa DSN-MUI 10/DSN-MUI/IV/2000", "KUH Perdata Pasal 1792 (pembanding)"],
+  ["Akad","Murabahah"]],
+
+["Kafalah", S, "كفالة, guarantee, penjaminan",
+  "Penjaminan kewajiban pihak lain.",
+  "Jaminan dari penanggung kepada pihak ketiga untuk memenuhi kewajiban pihak yang ditanggung.\n\nPenjamin tidak menghapus tanggung jawab pihak yang dijamin. Imbalan jasa penjaminan dikenal sebagai kafalah bil ujrah.",
+  ["Bank syariah menerbitkan garansi bagi kontraktor peserta tender.",
+   "Lembaga penjamin menanggung pembiayaan usaha kecil yang kekurangan agunan."],
+  ["Fatwa DSN-MUI 11/DSN-MUI/IV/2000", "KUH Perdata Pasal 1820 (pembanding)"],
+  ["Rahn","Akad"]],
+
+["Rahn", S, "رهن, gadai syariah, collateral",
+  "Gadai barang sebagai jaminan utang.",
+  "Penahanan barang milik peminjam sebagai jaminan atas utang.\n\nBarang tetap milik peminjam. Penerima gadai tidak boleh mengambil manfaat tanpa izin, dan biaya pemeliharaan tidak dihitung dari besarnya pinjaman.",
+  ["Menggadaikan emas di Pegadaian Syariah untuk memperoleh pinjaman.",
+   "Utang jatuh tempo tidak dibayar, lalu jaminan dijual dan sisa hasilnya dikembalikan."],
+  ["Fatwa DSN-MUI 25/DSN-MUI/III/2002", "Fatwa DSN-MUI 26/DSN-MUI/III/2002 (rahn emas)"],
+  ["Kafalah","Fidusia"]],
+
+["Salam", S, "سلم, forward sale, pesanan bayar di muka",
+  "Pesanan barang dengan bayar lunas di muka.",
+  "Jual beli barang pesanan dengan pembayaran penuh di muka dan penyerahan barang kemudian.\n\nSpesifikasi, jumlah, waktu, dan tempat penyerahan harus jelas agar tidak menimbulkan gharar.",
+  ["Pedagang membayar petani sekarang untuk beras yang diserahkan saat panen.",
+   "Eksportir membayar pengrajin kopi di muka untuk biji dengan mutu tertentu."],
+  ["Fatwa DSN-MUI 05/DSN-MUI/IV/2000", "KHES (bab bai‘ salam)"],
+  ["Istishna","Akad"]],
+
+["Istishna", S, "استصناع, manufacturing contract, pesan buat",
+  "Pesanan pembuatan barang sesuai kriteria.",
+  "Jual beli dalam bentuk pemesanan pembuatan barang dengan kriteria dan cara pembayaran yang disepakati.\n\nBerbeda dari salam, pembayaran dapat di muka, dicicil, atau ditangguhkan sesuai kesepakatan.",
+  ["Memesan rumah yang baru akan dibangun dengan pembayaran bertahap.",
+   "Sekolah memesan seragam khusus kepada konveksi dan membayar per tahap produksi."],
+  ["Fatwa DSN-MUI 06/DSN-MUI/IV/2000", "KHES (bab istishna‘)"],
+  ["Salam","Akad"]],
+
+["Riba", S, "ربا, usury, bunga",
+  "Tambahan yang dilarang dalam transaksi.",
+  "Tambahan yang tidak sah, antara lain dalam pinjam-meminjam yang mensyaratkan pengembalian melebihi pokok karena berjalannya waktu.\n\nFikih membedakan riba utang (nasi’ah) dan riba pertukaran barang sejenis (fadhl). Keuntungan jual beli yang sah bukan riba.",
+  ["Pinjaman Rp1 juta yang disyaratkan kembali Rp1,2 juta.",
+   "Menukar emas dengan emas sejenis dalam takaran yang tidak sama."],
+  ["QS Al-Baqarah: 275; UU 21/2008 Penjelasan Pasal 2; Fatwa MUI 1/2004", "QS Al-Baqarah: 278–279"],
+  ["Gharar","Murabahah"]],
+
+["Gharar", S, "غرر, uncertainty, ketidakpastian",
+  "Ketidakjelasan yang membahayakan transaksi.",
+  "Transaksi yang objeknya tidak jelas, tidak dimiliki, tidak diketahui keberadaannya, atau tidak dapat diserahkan saat akad, kecuali diatur lain dalam syariah.\n\nFikih membedakan gharar berat yang merusak akad dari gharar ringan yang lazim dan sulit dihindari.",
+  ["Menjual ikan yang masih berada di laut lepas.",
+   "Menjual hasil panen dari pohon yang belum berbuah tanpa spesifikasi."],
+  ["UU 21/2008 Penjelasan Pasal 2", "KHES (asas-asas akad)"],
+  ["Riba","Akad"]],
+
+["Perikatan", P, "verbintenis, obligation",
+  "Hubungan hukum berisi hak dan kewajiban.",
+  "Hubungan hukum yang menimbulkan hak dan kewajiban atas suatu prestasi, lahir dari perjanjian atau undang-undang.\n\nPrestasinya berupa memberi, berbuat, atau tidak berbuat sesuatu. Perjanjian adalah salah satu sumber perikatan.",
+  ["Penjual wajib menyerahkan barang dan pembeli wajib membayar.",
+   "Orang yang menimbulkan kerugian wajib menggantinya meski tanpa kontrak."],
+  ["KUH Perdata Pasal 1233–1234", "KUH Perdata Pasal 1320 dan 1338"],
+  ["Wanprestasi","Novasi"]],
+
+["Wanprestasi", P, "ingkar janji, cidera janji, breach of contract",
+  "Ingkar terhadap kewajiban perjanjian.",
+  "Kelalaian debitur memenuhi kewajiban dalam perikatan: tidak berprestasi, terlambat, keliru, atau melakukan yang dilarang.\n\nKreditur dapat menuntut pemenuhan, ganti rugi, atau pembatalan. Somasi diperlukan bila tenggat tidak membuat debitur otomatis lalai.",
+  ["Vendor tidak mengirim barang sampai tenggat dan tetap diam setelah disomasi.",
+   "Kontraktor menyelesaikan bangunan dengan material di bawah spesifikasi."],
+  ["KUH Perdata Pasal 1238 dan 1243", "KUH Perdata Pasal 1266 dan 1267"],
+  ["Perikatan","Force Majeure","Perbuatan Melawan Hukum"]],
+
+["Perbuatan Melawan Hukum", P, "PMH, onrechtmatige daad, tort",
+  "Perbuatan salah yang merugikan orang lain.",
+  "Perbuatan yang melanggar hukum, hak orang lain, kesusilaan, atau kepatutan, sehingga pelakunya wajib mengganti kerugian yang timbul karena kesalahannya.\n\nUnsurnya: perbuatan, melawan hukum, kesalahan, kerugian, dan kausalitas. Putusan Lindenbaum v. Cohen (1919) memperluas makna melawan hukum.",
+  ["Limbah pabrik mencemari kolam warga sehingga ikan mati.",
+   "Seseorang menyebarkan data pribadi tetangga sehingga menimbulkan kerugian."],
+  ["KUH Perdata Pasal 1365", "KUH Perdata Pasal 1366 dan 1367"],
+  ["Wanprestasi"]],
+
+["Force Majeure", P, "overmacht, keadaan memaksa, keadaan kahar",
+  "Keadaan kahar yang membebaskan dari ganti rugi.",
+  "Peristiwa di luar kendali dan tidak terduga yang menghalangi debitur berprestasi sehingga ia dapat dibebaskan dari ganti rugi.\n\nPembebasan tidak otomatis: debitur perlu membuktikan hubungan sebab akibat dan itikad baik. Klausul kontrak dapat merinci peristiwa serta kewajiban pemberitahuan.",
+  ["Gempa merusak gudang sehingga pengiriman tidak mungkin dilakukan.",
+   "Larangan pemerintah yang mendadak membuat acara tidak dapat diselenggarakan."],
+  ["KUH Perdata Pasal 1244–1245", "KUH Perdata Pasal 1444"],
+  ["Wanprestasi"]],
+
+["Novasi", P, "pembaruan utang, novation",
+  "Penggantian perikatan lama dengan yang baru.",
+  "Penggantian perikatan lama dengan yang baru, baik objek, debitur, maupun krediturnya.\n\nKehendak melakukan pembaruan harus tegas dan tidak boleh sekadar diduga.",
+  ["Utang barang disepakati diganti menjadi utang uang.",
+   "Kreditur setuju debitur lama dibebaskan dan diganti debitur baru."],
+  ["KUH Perdata Pasal 1413", "KUH Perdata Pasal 1415"],
+  ["Perikatan","Subrogasi"]],
+
+["Subrogasi", P, "subrogation, penggantian kreditur",
+  "Pihak pembayar menggantikan posisi kreditur.",
+  "Perpindahan hak kreditur kepada pihak ketiga yang membayar utang debitur.\n\nDapat lahir dari perjanjian atau undang-undang. Utangnya tetap sama, sehingga berbeda dari novasi.",
+  ["Penjamin melunasi utang lalu berhak menagih debitur.",
+   "Perusahaan asuransi membayar klaim lalu menagih pihak penyebab kerugian."],
+  ["KUH Perdata Pasal 1400", "KUH Perdata Pasal 1401 dan 1402"],
+  ["Novasi","Kafalah"]],
+
+["Fidusia", B, "fiduciary transfer, jaminan fidusia",
+  "Jaminan dengan benda tetap dikuasai debitur.",
+  "Pengalihan hak kepemilikan atas benda atas dasar kepercayaan, sedangkan bendanya tetap dikuasai pemilik semula.\n\nJaminan wajib didaftarkan. Putusan MK 18/PUU-XVII/2019 membatasi eksekusi sepihak bila cidera janji dan penyerahan objek tidak disepakati.",
+  ["Mobil kredit dipakai debitur, tetapi dijaminkan kepada perusahaan pembiayaan.",
+   "Pengusaha menjaminkan mesin produksi yang tetap dipakai di pabriknya."],
+  ["UU 42/1999 Pasal 1", "Putusan MK 18/PUU-XVII/2019"],
+  ["Rahn","Wanprestasi"]],
+
+["Perseroan Terbatas", B, "PT, limited liability company",
+  "Badan usaha berbadan hukum dengan tanggung jawab terbatas.",
+  "Badan hukum berupa persekutuan modal yang didirikan berdasarkan perjanjian, atau badan hukum perorangan yang memenuhi kriteria usaha mikro dan kecil.\n\nHarta perseroan terpisah dari pemegang saham. Pemisahan itu dapat ditembus, misalnya bila perseroan disalahgunakan dengan itikad buruk.",
+  ["Dua pendiri membuat akta notaris dan memperoleh pengesahan menteri.",
+   "Pemilik usaha mikro mendirikan perseroan perorangan melalui pernyataan pendirian elektronik."],
+  ["UU 40/2007 Pasal 1 angka 1 sebagaimana diubah UU 6/2023", "UU 40/2007 Pasal 3"],
+  ["Kepailitan"]],
+
+["Kepailitan", B, "bankruptcy, pailit",
+  "Sita umum atas harta debitur untuk para kreditur.",
+  "Sita umum atas seluruh kekayaan debitur pailit yang diurus kurator di bawah pengawasan hakim pengawas.\n\nSyarat pailit dibuktikan secara sederhana. Pailit berbeda dari PKPU, yang memberi ruang menyusun rencana perdamaian.",
+  ["Debitur dengan dua kreditur atau lebih tidak membayar satu utang yang jatuh tempo.",
+   "Pemasok dan bank mengajukan permohonan karena tagihan jatuh tempo tidak dibayar."],
+  ["UU 37/2004 Pasal 1 angka 1 dan Pasal 2", "UU 37/2004 Pasal 8 ayat (4)"],
+  ["Perseroan Terbatas"]],
+
+["Klausula Baku", B, "standard clause, perjanjian baku",
+  "Syarat sepihak yang disiapkan pelaku usaha.",
+  "Aturan atau syarat yang disiapkan sepihak oleh pelaku usaha dan wajib dipenuhi konsumen.\n\nTidak semua klausula baku dilarang. Yang melanggar Pasal 18, seperti pengalihan tanggung jawab, batal demi hukum.",
+  ["Tulisan “barang yang dibeli tidak dapat dikembalikan” pada nota.",
+   "Syarat parkir menyatakan pengelola bebas dari segala kehilangan."],
+  ["UU 8/1999 Pasal 1 angka 10 dan Pasal 18", "UU 8/1999 Pasal 18 ayat (3)"],
+  ["Perikatan"]],
+
+["Arbitrase", B, "arbitration, تحكيم (tahkim), Basyarnas",
+  "Penyelesaian sengketa di luar pengadilan.",
+  "Penyelesaian sengketa perdata di luar peradilan umum berdasarkan perjanjian arbitrase tertulis.\n\nPerjanjian arbitrase meniadakan wewenang pengadilan negeri atas sengketa itu. Putusannya final dan mengikat.",
+  ["Sengketa kontrak konstruksi diputus arbiter BANI.",
+   "Bank syariah dan nasabah sepakat membawa sengketa pembiayaan ke Basyarnas."],
+  ["UU 30/1999 Pasal 1 angka 1", "UU 30/1999 Pasal 3 dan 60"],
+  ["Wanprestasi","Akad"]],
+
+["Asas Legalitas", "Pidana", "nullum delictum, principle of legality",
+  "Tidak ada pidana tanpa aturan lebih dahulu.",
+  "Tidak ada perbuatan yang dapat dipidana kecuali atas kekuatan aturan pidana yang telah ada sebelum perbuatan dilakukan.\n\nKUHP melarang analogi, tetapi Pasal 2 juga mengakui hukum yang hidup dalam masyarakat dengan batasan.",
+  ["Perbuatan yang baru dilarang hari ini tidak dapat menjerat pelaku kemarin.",
+   "Hakim tidak boleh memperluas delik dengan analogi untuk menjerat perbuatan serupa."],
+  ["UU 1/2023 (KUHP) Pasal 1 ayat (1)", "UU 1/2023 Pasal 1 ayat (2) dan Pasal 2"],
+  ["Uji Materiil"]],
+
+["Uji Materiil", "Tata Negara", "judicial review, pengujian undang-undang",
+  "Pengujian isi aturan terhadap aturan lebih tinggi.",
+  "Pengujian isi peraturan terhadap peraturan yang lebih tinggi.\n\nMK menguji undang-undang terhadap UUD; MA menguji peraturan di bawah undang-undang terhadap undang-undang.",
+  ["Warga memohon Mahkamah Konstitusi menguji pasal undang-undang terhadap UUD.",
+   "Asosiasi usaha menguji peraturan menteri ke Mahkamah Agung."],
+  ["UUD 1945 Pasal 24A ayat (1) dan 24C ayat (1)", "UU 24/2003 tentang Mahkamah Konstitusi"],
+  ["Asas Legalitas"]]
+].map(([name, cat, alias, summary, def, examples, basis, related]) =>
+  ({ name, cat, alias, summary, def, examples, basis, related, id: name.toLowerCase().replaceAll(' ', '-') }));
