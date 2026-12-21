@@ -260,50 +260,49 @@ footer {
   padding-block: 48px 24px;
 }
 
-/* ===== 8. PANEL DETAIL. Lebar panel: width:min(560px,100%) ===== */
+/* ===== 8. SHEET DETAIL. Mobile dulu; versi desktop ada di @media 768px ===== */
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
 dialog {
-  margin: 0 0 0 auto;
-  height: 100dvh;
-  max-height: 100dvh;
-  width: min(560px,100%);
-  max-width: 100%;
-  border: 0;
-  border-left: 1px solid var(--line);
-  padding: 24px;
-  background: var(--surface);
-  color: var(--text);
+  width: 100%; max-width: 100%;
+  height: 94dvh; max-height: 94dvh;
+  margin: auto 0 0; padding: 0;
+  border: 1px solid var(--line); border-radius: 18px 18px 0 0;
+  background: var(--surface); color: var(--text);
+  overflow-y: auto; overscroll-behavior: contain;
 }
-dialog::backdrop {
-  background: #0008;
+dialog::backdrop { background: #0009; animation: fade var(--t); }
+dialog[open] { animation: slide var(--t); }
+dialog.closing { animation: slide var(--t) reverse forwards; }
+dialog.closing::backdrop { animation: fade var(--t) reverse forwards; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { transform: translateY(100%); } }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
+.bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; gap: 6px; padding: 10px 14px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
 }
-dialog[open] {
-  animation: in var(--t);
-}
-@keyframes in {
-  from {
-    transform: translateX(24px);
-    opacity: 0;
+.push { margin-left: auto; }
+.sheet { padding: 20px 20px calc(32px + env(safe-area-inset-bottom, 0px)); max-width: 68ch; margin: auto; }
+.sheet p { margin: 6px 0; }
+.sheet h2 { font: 500 2.3rem/1.15 var(--serif); margin: 0; }
+.sheet h3 { font-size: 14px; margin: 0 0 6px; }
+.sheet section { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; }
+.sheet .lead { font: 500 1.3rem/1.5 var(--serif); margin-top: 16px; }
+.sheet ol, .sheet ul { margin: 0; padding-left: 20px; }
+.sheet li + li { margin-top: 8px; }
+.ref { font: 13px/1.7 var(--mono); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (min-width: 768px) {
+  dialog {
+    width: min(720px, calc(100% - 48px));
+    height: fit-content; max-height: 86dvh;
+    margin: auto; border-radius: 16px;
   }
-}
-dialog h2 {
-  font: 500 2.2rem/1.15 var(--serif);
-  margin: 20px 0 4px;
-}
-dialog h3 {
-  font-size: 14px;
-  margin: 24px 0 4px;
-}
-dialog p {
-  margin: 4px 0;
-}
-.ref {
-  font: 13px/1.7 var(--mono);
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  dialog[open] { animation-name: pop; }
+  dialog.closing { animation-name: pop; }
+  .sheet { padding: 32px 40px 40px; }
 }
 
 /* ===== 9. NOTIFIKASI dan penyesuaian layar kecil ===== */
@@ -330,4 +329,25 @@ dialog p {
     animation: none!important;
     transition: none!important;
   }
+}
+
+/* ===== 10. FOKUS PENCARIAN, HOVER, dan TEKAN ===== */
+.search { transition: border-color var(--t), box-shadow var(--t), background-color var(--t); }
+.search:hover { border-color: var(--muted); }
+.search:focus-within {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 16%, transparent);
+}
+#q { -webkit-appearance: none; appearance: none; }
+#q:focus, #q:focus-visible { outline: none; box-shadow: none; }
+kbd {
+  border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+  background: var(--bg); transition: border-color var(--t), color var(--t);
+}
+.search:focus-within kbd { border-color: var(--muted); color: var(--text); }
+button { transition: background-color var(--t), border-color var(--t), color var(--t), transform var(--t); }
+button:not([aria-pressed=true], .open):hover:not(:disabled) { background-color: color-mix(in srgb, var(--text) 7%, transparent); }
+button:not(.open):active:not(:disabled) { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::backdrop { animation: none !important; transition: none !important; }
 }
