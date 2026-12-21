@@ -353,14 +353,15 @@ button:not(.open):active:not(:disabled) { transform: scale(.97); }
 }
 
 /* ===== 11. DASAR HUKUM, BANDINGKAN, STABILO ===== */
-:root { --hl: #fdeea3; }
-:root[data-theme=dark] { --hl: #564a12; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --hl: #564a12; } }
+:root { --hl-core: #fde68a; --hl-user: #bae6fd; }
+:root[data-theme=dark] { --hl-core: #5c4a0b; --hl-user: #0c4a6e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --hl-core: #5c4a0b; --hl-user: #0c4a6e; } }
 .status { flex-wrap: wrap; gap: 8px; }
 .status p { margin-right: auto; }
 .link { padding: 0; border: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 mark { background: none; color: inherit; }
-.show-core mark, .s.on, .s.on mark { background: var(--hl); border-radius: 3px; }
+.show-core mark { background: var(--hl-core); border-radius: 3px; }
+.s.on { background: var(--hl-user); box-shadow: 0 2px 0 var(--text); }
 .marking .s { cursor: pointer; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
 .picker { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 16px; }
 .picker select { font: inherit; max-width: 100%; margin: 12px 8px 0 0; padding: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); }
@@ -378,4 +379,18 @@ mark { background: none; color: inherit; }
   .heads { display: grid; margin-top: 16px; }
   .cmp[data-side] .pair > div:nth-child(n) { display: block; }
 }
-.seg { position: sticky; top: 59px; background: var(--surface); padding-block: 8px; }
+.seg { position: sticky; top: var(--bar-h, 0px); background: var(--surface); padding-block: 8px; }
+
+/* ===== 12. MENU dan HALAMAN ===== */
+.bar { flex-wrap: wrap; }
+.menu { border-bottom: 1px solid var(--line); padding-block: 6px; }
+.menu a { flex: none; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: var(--r); }
+.menu a[aria-current=page] { background: var(--text); color: var(--bg); }
+.page { max-width: 720px; margin: 32px auto; }
+.page h2 { font: 500 1.5rem/1.3 var(--serif); margin-top: 32px; }
+.page .card { margin-top: 12px; }
+a.btn { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 12px; color: inherit; text-decoration: none; }
+form { display: grid; gap: 8px; }
+textarea, #sender { font: inherit; width: 100%; padding: 10px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); }
+form .btn { justify-self: start; }
+.qris { display: block; width: min(280px, 100%); border: 1px dashed var(--line); border-radius: 12px; padding: 12px; background: #fff; color: #333; }
